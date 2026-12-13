@@ -6,85 +6,106 @@
   <title>Sky Fight Admin</title>
   <style>
     :root {
-      --bg-deep: #070e1c;
-      --bg-navy: #0e192d;
-      --bg-card: #12213b;
+      --bg-deep: #060d1a;
+      --bg-navy: #0c172b;
+      --bg-card: #12213d;
+      --bg-card-alt: #16294b;
       --bg-input: #091324;
-      --border: #233a62;
-      --border-focus: #ffd629;
+      --border: #233c66;
+      --border-strong: #32538a;
       --gold: #ffd629;
-      --gold-dim: #e0b414;
+      --gold-soft: rgba(255, 214, 41, 0.14);
+      --gold-border: rgba(255, 214, 41, 0.45);
       --green: #24c75a;
+      --green-soft: rgba(36, 199, 90, 0.16);
       --red: #ef4444;
-      --red-dim: rgba(239, 68, 68, 0.16);
+      --red-soft: rgba(239, 68, 68, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
       --text: #f4f7fd;
       --muted: #93a7c8;
-      --radius: 14px;
+      --radius: 16px;
+      --radius-sm: 12px;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.35);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
+      -webkit-tap-highlight-color: transparent;
     }
 
     body {
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
-      background: radial-gradient(circle at top right, #182f57 0%, var(--bg-deep) 56%);
+      background:
+        radial-gradient(circle at 85% -10%, rgba(255, 214, 41, 0.12) 0%, transparent 42%),
+        radial-gradient(circle at 10% 0%, #172e57 0%, var(--bg-deep) 60%);
       color: var(--text);
       min-height: 100vh;
       line-height: 1.45;
-      padding-bottom: 56px;
+      padding-bottom: 40px;
     }
 
     .topbar {
       position: sticky;
       top: 0;
-      z-index: 40;
-      background: rgba(8, 16, 32, 0.94);
-      backdrop-filter: blur(12px);
+      z-index: 50;
+      background: rgba(7, 15, 30, 0.96);
+      backdrop-filter: blur(14px);
       border-bottom: 1px solid var(--border);
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.35);
     }
 
     .topbar-inner {
-      max-width: 1160px;
+      max-width: 1120px;
       margin: 0 auto;
-      padding: 12px 18px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
       gap: 10px;
+      min-width: 0;
     }
 
     .brand-badge {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
       background: linear-gradient(135deg, var(--gold), #f59e0b);
-      color: #091324;
+      color: #081122;
       font-weight: 900;
       font-size: 16px;
       display: grid;
       place-items: center;
-      letter-spacing: 0.4px;
+      flex-shrink: 0;
+      box-shadow: 0 4px 12px rgba(255, 214, 41, 0.25);
+    }
+
+    .brand-text {
+      min-width: 0;
     }
 
     .brand-title {
-      font-size: 18px;
+      font-size: 17px;
       font-weight: 800;
       letter-spacing: 0.2px;
+      color: var(--text);
     }
 
     .brand-sub {
-      font-size: 12px;
+      font-size: 11px;
       color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .topbar-actions {
@@ -96,36 +117,251 @@
 
     .user-chip {
       font-size: 12px;
+      font-weight: 600;
       color: var(--gold);
-      background: rgba(255, 214, 41, 0.1);
-      border: 1px solid rgba(255, 214, 41, 0.35);
-      padding: 6px 11px;
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      padding: 7px 12px;
       border-radius: 999px;
-      max-width: 240px;
+      max-width: 210px;
       overflow: hidden;
       text-overflow: ellipsis;
       white-space: nowrap;
     }
 
-    .container {
-      max-width: 1160px;
-      margin: 0 auto;
-      padding: 18px;
-      display: grid;
-      gap: 18px;
+    .dirty-pill {
+      font-size: 12px;
+      font-weight: 700;
+      color: #fde68a;
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      padding: 7px 12px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
+    .dirty-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--amber);
+      display: inline-block;
+    }
+
+    .btn {
+      border: none;
+      border-radius: var(--radius-sm);
+      padding: 11px 16px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      min-height: 46px;
+      transition: transform 0.1s ease, opacity 0.15s ease, background 0.15s ease;
+      font-family: inherit;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: linear-gradient(180deg, #ffe055 0%, var(--gold) 100%);
+      color: #081122;
+    }
+
+    .btn-green {
+      background: linear-gradient(180deg, #32da69 0%, var(--green) 100%);
+      color: #04210d;
+    }
+
+    .btn-secondary {
+      background: #1a2f54;
+      color: var(--text);
+      border: 1px solid var(--border-strong);
+    }
+
+    .btn-danger {
+      background: var(--red-soft);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.45);
+    }
+
+    .btn-icon {
+      min-height: 44px;
+      min-width: 44px;
+      padding: 8px 10px;
+      font-size: 16px;
+    }
+
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 16px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .banner {
+      border-radius: var(--radius-sm);
+      padding: 13px 15px;
+      font-size: 14px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .banner.show {
+      display: block;
+    }
+
+    .banner.success {
+      background: var(--green-soft);
+      border: 1px solid var(--green);
+      color: #86efac;
+    }
+
+    .banner.error {
+      background: var(--red-soft);
+      border: 1px solid var(--red);
+      color: #fca5a5;
+    }
+
+    .banner.info {
+      background: var(--gold-soft);
+      border: 1px solid var(--gold-border);
+      color: var(--gold);
+    }
+
+    .unsaved-bar {
+      background: var(--amber-soft);
+      border: 1px solid var(--amber);
+      color: #fde68a;
+      border-radius: var(--radius-sm);
+      padding: 11px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .verify-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      box-shadow: var(--shadow);
+      display: grid;
+      gap: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--gold);
+      letter-spacing: 0.2px;
+    }
+
+    .auth-card {
+      max-width: 430px;
+      width: 100%;
+      margin: 28px auto;
+    }
+
+    /* Section Navigation */
+    .section-nav {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 8px;
+      background: var(--bg-navy);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 10px;
+    }
+
+    .nav-btn {
+      min-height: 48px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text);
+      font-family: inherit;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 10px 12px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      transition: all 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      border-color: var(--border-strong);
+      background: var(--bg-card-alt);
+    }
+
+    .nav-btn.active {
+      background: linear-gradient(180deg, #ffe055 0%, var(--gold) 100%);
+      color: #081122;
+      border-color: var(--gold);
+      box-shadow: 0 4px 14px rgba(255, 214, 41, 0.25);
+    }
+
+    .section-page {
+      display: none;
+    }
+
+    .section-page.active {
+      display: grid;
+      gap: 16px;
+    }
+
+    /* Dashboard Stats */
     .stats-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
       gap: 12px;
     }
 
     .stat-card {
-      background: var(--bg-card);
+      background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 14px 16px;
+      border-radius: var(--radius-sm);
+      padding: 15px;
+      display: grid;
+      gap: 5px;
     }
 
     .stat-label {
@@ -133,11 +369,11 @@
       text-transform: uppercase;
       letter-spacing: 0.08em;
       color: var(--muted);
-      margin-bottom: 4px;
+      font-weight: 700;
     }
 
     .stat-value {
-      font-size: 20px;
+      font-size: 22px;
       font-weight: 800;
       color: var(--gold);
     }
@@ -148,38 +384,82 @@
       font-weight: 600;
     }
 
-    .card {
-      background: var(--bg-card);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 18px;
-      display: grid;
-      gap: 16px;
+    .status-badge {
+      display: inline-flex;
+      align-items: center;
+      width: fit-content;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 800;
     }
 
-    .card-header {
+    .status-badge.ok {
+      background: var(--green-soft);
+      color: #86efac;
+      border: 1px solid var(--green);
+    }
+
+    .status-badge.warn {
+      background: var(--amber-soft);
+      color: #fde68a;
+      border: 1px solid var(--amber);
+    }
+
+    .status-badge.off {
+      background: var(--red-soft);
+      color: #fca5a5;
+      border: 1px solid var(--red);
+    }
+
+    .quick-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px;
+    }
+
+    .quick-tile {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 14px 16px;
+      text-align: left;
+      color: var(--text);
+      cursor: pointer;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
+      gap: 12px;
+      min-height: 64px;
+      font-family: inherit;
+      transition: border-color 0.15s ease, background 0.15s ease;
     }
 
-    .card-title {
-      font-size: 16px;
+    .quick-tile:hover {
+      border-color: var(--gold-border);
+      background: #0d1a31;
+    }
+
+    .quick-tile-title {
+      font-size: 14px;
       font-weight: 700;
+      color: var(--text);
+      margin-bottom: 2px;
+    }
+
+    .quick-tile-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .quick-arrow {
+      font-size: 18px;
+      font-weight: 800;
       color: var(--gold);
-      letter-spacing: 0.2px;
+      flex-shrink: 0;
     }
 
-    .auth-card {
-      max-width: 420px;
-      width: 100%;
-      margin: 28px auto;
-    }
-
+    /* Form Controls */
     .form-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
@@ -197,7 +477,7 @@
     }
 
     label {
-      font-size: 12px;
+      font-size: 13px;
       font-weight: 600;
       color: var(--muted);
     }
@@ -210,12 +490,13 @@
     input[type="datetime-local"],
     textarea {
       width: 100%;
+      min-height: 46px;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       color: var(--text);
-      padding: 10px 12px;
-      font-size: 14px;
+      padding: 11px 13px;
+      font-size: 15px;
       font-family: inherit;
       outline: none;
       transition: border-color 0.15s ease;
@@ -226,41 +507,43 @@
     }
 
     textarea {
-      min-height: 76px;
+      min-height: 92px;
       resize: vertical;
     }
 
     textarea.tall {
-      min-height: 220px;
-      line-height: 1.5;
+      min-height: 260px;
+      line-height: 1.55;
     }
 
     input:focus,
     textarea:focus {
-      border-color: var(--border-focus);
+      border-color: var(--gold);
     }
 
     .toggle-row {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 14px;
+      min-height: 54px;
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 10px;
+      border-radius: var(--radius-sm);
       padding: 12px 14px;
     }
 
     .toggle-title {
       font-size: 14px;
-      font-weight: 600;
+      font-weight: 700;
+      color: var(--text);
     }
 
     .switch {
       position: relative;
       display: inline-block;
-      width: 48px;
-      height: 26px;
+      width: 52px;
+      height: 28px;
       flex-shrink: 0;
     }
 
@@ -274,7 +557,7 @@
       position: absolute;
       cursor: pointer;
       inset: 0;
-      background-color: #2b3f66;
+      background-color: #2b4068;
       transition: 0.2s;
       border-radius: 999px;
     }
@@ -282,8 +565,8 @@
     .slider::before {
       position: absolute;
       content: "";
-      height: 20px;
-      width: 20px;
+      height: 22px;
+      width: 22px;
       left: 3px;
       bottom: 3px;
       background-color: #ffffff;
@@ -296,60 +579,7 @@
     }
 
     .switch input:checked + .slider::before {
-      transform: translateX(22px);
-    }
-
-    .btn {
-      border: none;
-      border-radius: 10px;
-      padding: 10px 16px;
-      font-size: 13px;
-      font-weight: 700;
-      cursor: pointer;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 6px;
-      min-height: 40px;
-      transition: transform 0.1s ease, opacity 0.15s ease;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn:disabled {
-      opacity: 0.5;
-      cursor: not-allowed;
-    }
-
-    .btn-gold {
-      background: var(--gold);
-      color: #091324;
-    }
-
-    .btn-green {
-      background: var(--green);
-      color: #05220e;
-    }
-
-    .btn-secondary {
-      background: #1b2f52;
-      color: var(--text);
-      border: 1px solid var(--border);
-    }
-
-    .btn-danger {
-      background: var(--red-dim);
-      color: #fca5a5;
-      border: 1px solid rgba(239, 68, 68, 0.4);
-    }
-
-    .btn-icon {
-      padding: 6px 10px;
-      min-height: 36px;
-      min-width: 36px;
-      font-size: 14px;
+      transform: translateX(24px);
     }
 
     .repeater-list {
@@ -360,7 +590,7 @@
     .item-row {
       background: var(--bg-input);
       border: 1px solid var(--border);
-      border-radius: 12px;
+      border-radius: var(--radius-sm);
       padding: 14px;
       display: grid;
       gap: 12px;
@@ -388,7 +618,7 @@
 
     .pkg-fields {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
       gap: 10px;
     }
 
@@ -398,60 +628,44 @@
       gap: 10px;
     }
 
-    .banner {
-      border-radius: 12px;
-      padding: 12px 14px;
-      font-size: 13px;
-      font-weight: 600;
-      display: none;
-    }
-
-    .banner.show {
-      display: block;
-    }
-
-    .banner.success {
-      background: rgba(36, 199, 90, 0.16);
-      border: 1px solid var(--green);
-      color: #86efac;
-    }
-
-    .banner.error {
-      background: var(--red-dim);
-      border: 1px solid var(--red);
-      color: #fca5a5;
-    }
-
-    .banner.info {
-      background: rgba(255, 214, 41, 0.12);
-      border: 1px solid rgba(255, 214, 41, 0.5);
-      color: var(--gold);
+    .subcard-divider {
+      height: 1px;
+      background: var(--border);
+      margin: 4px 0;
     }
 
     .hidden {
       display: none !important;
     }
 
-    .footer-publish {
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: flex-end;
-      gap: 10px;
+    @media (max-width: 840px) {
+      .section-nav {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
     }
 
-    @media (max-width: 640px) {
+    @media (max-width: 600px) {
       .topbar-inner {
-        padding: 12px 14px;
-      }
-      .container {
-        padding: 12px;
-      }
-      .card {
-        padding: 14px;
+        padding: 10px 12px;
       }
       .topbar-actions {
         width: 100%;
         justify-content: flex-end;
+      }
+      .topbar-actions .btn {
+        flex: 1 1 auto;
+        padding: 10px 12px;
+        font-size: 13px;
+      }
+      .container {
+        padding: 12px;
+        gap: 12px;
+      }
+      .card {
+        padding: 14px;
+      }
+      .user-chip {
+        max-width: 100%;
       }
     }
   </style>
@@ -461,13 +675,14 @@
     <div class="topbar-inner">
       <div class="brand">
         <div class="brand-badge">SF</div>
-        <div>
+        <div class="brand-text">
           <div class="brand-title">Sky Fight Admin</div>
-          <div class="brand-sub">sky-fight-67997 • (default) • config/coin_shop</div>
+          <div class="brand-sub">sky-fight-67997 • config/coin_shop</div>
         </div>
       </div>
 
       <div class="topbar-actions">
+        <span id="dirtyPill" class="dirty-pill hidden"><span class="dirty-dot"></span>Unsaved</span>
         <span id="adminEmailChip" class="user-chip hidden"></span>
         <button id="refreshBtn" class="btn btn-secondary" type="button">Refresh</button>
         <button id="publishTopBtn" class="btn btn-green hidden" type="button">Publish</button>
@@ -479,36 +694,27 @@
   <main class="container">
     <div id="statusBanner" class="banner" role="status" aria-live="polite"></div>
 
-    <div id="verifyBar" class="banner info hidden" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+    <div id="unsavedBar" class="unsaved-bar hidden" role="alert">
+      <span>You have unsaved changes. Press Publish to update the live app.</span>
+      <button id="publishInlineBtn" class="btn btn-green" type="button" style="min-height: 40px; padding: 8px 14px;">Publish Now</button>
+    </div>
+
+    <div id="verifyBar" class="banner info verify-bar hidden">
       <span>Email not verified</span>
       <div style="display: flex; gap: 8px; flex-wrap: wrap;">
-        <button id="sendVerifyBtn" class="btn btn-gold" type="button" style="min-height: 34px; padding: 6px 12px;">Verify Email</button>
-        <button id="reloadAuthBtn" class="btn btn-secondary" type="button" style="min-height: 34px; padding: 6px 12px;">Reload</button>
+        <button id="sendVerifyBtn" class="btn btn-gold" type="button" style="min-height: 40px; padding: 8px 14px;">Verify Email</button>
+        <button id="reloadAuthBtn" class="btn btn-secondary" type="button" style="min-height: 40px; padding: 8px 14px;">Reload</button>
       </div>
     </div>
 
-    <section class="stats-grid" aria-label="Live Config Status">
-      <div class="stat-card">
-        <div class="stat-label">Live Version</div>
-        <div id="statVersion" class="stat-value">—</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Coin Packages</div>
-        <div id="statPackageCount" class="stat-value">—</div>
-      </div>
-      <div class="stat-card">
-        <div class="stat-label">Last Updated</div>
-        <div id="statUpdatedAt" class="stat-value small">—</div>
-      </div>
-    </section>
-
+    <!-- Admin Login -->
     <section id="loginSection" class="card auth-card">
       <div class="card-header">
         <h2 class="card-title">Admin Sign In</h2>
       </div>
       <form id="loginForm" class="form-grid" novalidate>
         <div class="field full">
-          <label for="loginEmail">Email</label>
+          <label for="loginEmail">Email Address</label>
           <input id="loginEmail" type="email" autocomplete="email" placeholder="admin@example.com" required />
         </div>
         <div class="field full">
@@ -516,221 +722,317 @@
           <input id="loginPassword" type="password" autocomplete="current-password" required />
         </div>
         <div class="field full">
-          <button id="loginBtn" class="btn btn-gold" type="submit">Sign In</button>
+          <button id="loginBtn" class="btn btn-gold" type="submit" style="width: 100%;">Sign In</button>
         </div>
       </form>
     </section>
 
-    <div id="dashboardSection" class="hidden" style="display: grid; gap: 18px;">
-      <!-- 1. Coin Packages -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">Coin Packages</h2>
-          <button id="addPackageBtn" class="btn btn-gold" type="button">+ Add Package</button>
-        </div>
-        <div id="packagesList" class="repeater-list"></div>
-      </section>
+    <!-- Single-Page Dashboard Shell -->
+    <div id="dashboardSection" class="hidden" style="display: grid; gap: 16px;">
+      <nav class="section-nav" aria-label="Admin Sections">
+        <button type="button" class="nav-btn active" data-section="dashboard">1. Dashboard</button>
+        <button type="button" class="nav-btn" data-section="packages">2. Coin Packages</button>
+        <button type="button" class="nav-btn" data-section="store">3. Store &amp; Maintenance</button>
+        <button type="button" class="nav-btn" data-section="popup">4. Popup &amp; Announcement</button>
+        <button type="button" class="nav-btn" data-section="update">5. Update Notice</button>
+        <button type="button" class="nav-btn" data-section="profile">6. Developer Profile</button>
+        <button type="button" class="nav-btn" data-section="team">7. Team Members</button>
+        <button type="button" class="nav-btn" data-section="privacy">8. Privacy Policy</button>
+      </nav>
 
-      <!-- 2. Store & 5. Announcement -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">Store &amp; Announcement</h2>
-        </div>
-        <div class="form-grid">
-          <div class="toggle-row">
-            <span class="toggle-title">shopEnabled</span>
-            <label class="switch">
-              <input id="shopEnabled" type="checkbox" checked />
-              <span class="slider"></span>
-            </label>
+      <!-- Page 1: Dashboard -->
+      <section class="section-page active" data-page="dashboard">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Live Config Overview</h2>
           </div>
-          <div class="toggle-row">
-            <span class="toggle-title">announcement.enabled</span>
-            <label class="switch">
-              <input id="announcementEnabled" type="checkbox" />
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="field full">
-            <label for="announcementText">announcement.text</label>
-            <textarea id="announcementText" maxlength="1000"></textarea>
-          </div>
-        </div>
-      </section>
 
-      <!-- 3. Maintenance -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">Maintenance</h2>
-        </div>
-        <div class="form-grid">
-          <div class="toggle-row full" style="grid-column: 1 / -1;">
-            <span class="toggle-title">maintenance.enabled</span>
-            <label class="switch">
-              <input id="maintenanceEnabled" type="checkbox" />
-              <span class="slider"></span>
-            </label>
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-label">Live Version</div>
+              <div id="statVersion" class="stat-value">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Coin Packages</div>
+              <div id="statPackageCount" class="stat-value">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Last Updated</div>
+              <div id="statUpdatedAt" class="stat-value small">—</div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-label">Store Status</div>
+              <div id="statStoreStatus" class="status-badge ok">Active</div>
+            </div>
           </div>
-          <div class="field full">
-            <label for="maintenanceTitle">maintenance.title</label>
-            <input id="maintenanceTitle" type="text" maxlength="120" />
-          </div>
-          <div class="field full">
-            <label for="maintenanceMessage">maintenance.message</label>
-            <textarea id="maintenanceMessage" maxlength="1000"></textarea>
-          </div>
-        </div>
-      </section>
 
-      <!-- 4. Special-day Popup -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">Special-Day Popup</h2>
-        </div>
-        <div class="form-grid">
-          <div class="toggle-row" style="grid-column: 1 / -1;">
-            <span class="toggle-title">popup.enabled</span>
-            <label class="switch">
-              <input id="popupEnabled" type="checkbox" />
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="field">
-            <label for="popupTitle">popup.title</label>
-            <input id="popupTitle" type="text" maxlength="120" />
-          </div>
-          <div class="field">
-            <label for="popupButtonText">popup.buttonText</label>
-            <input id="popupButtonText" type="text" maxlength="60" />
-          </div>
-          <div class="field full">
-            <label for="popupMessage">popup.message</label>
-            <textarea id="popupMessage" maxlength="1000"></textarea>
-          </div>
-          <div class="field full">
-            <label for="popupButtonUrl">popup.buttonUrl</label>
-            <input id="popupButtonUrl" type="url" maxlength="500" placeholder="https://..." />
-          </div>
-          <div class="field">
-            <label for="popupStartAt">popup.startAt</label>
-            <input id="popupStartAt" type="datetime-local" />
-          </div>
-          <div class="field">
-            <label for="popupEndAt">popup.endAt</label>
-            <input id="popupEndAt" type="datetime-local" />
+          <div class="quick-grid">
+            <button type="button" class="quick-tile" data-jump="packages">
+              <div>
+                <div class="quick-tile-title">Coin Packages</div>
+                <div id="quickPackages" class="quick-tile-sub">0 packs configured</div>
+              </div>
+              <span class="quick-arrow">→</span>
+            </button>
+            <button type="button" class="quick-tile" data-jump="store">
+              <div>
+                <div class="quick-tile-title">Store &amp; Maintenance</div>
+                <div id="quickMaintenance" class="quick-tile-sub">Normal operation</div>
+              </div>
+              <span class="quick-arrow">→</span>
+            </button>
+            <button type="button" class="quick-tile" data-jump="popup">
+              <div>
+                <div class="quick-tile-title">Popup &amp; Announcement</div>
+                <div id="quickPopup" class="quick-tile-sub">Inactive</div>
+              </div>
+              <span class="quick-arrow">→</span>
+            </button>
+            <button type="button" class="quick-tile" data-jump="update">
+              <div>
+                <div class="quick-tile-title">Update Notice</div>
+                <div id="quickUpdate" class="quick-tile-sub">Disabled</div>
+              </div>
+              <span class="quick-arrow">→</span>
+            </button>
+            <button type="button" class="quick-tile" data-jump="profile">
+              <div>
+                <div class="quick-tile-title">Developer Profile &amp; Links</div>
+                <div id="quickProfile" class="quick-tile-sub">Asraful Alom</div>
+              </div>
+              <span class="quick-arrow">→</span>
+            </button>
+            <button type="button" class="quick-tile" data-jump="team">
+              <div>
+                <div class="quick-tile-title">Team Members</div>
+                <div id="quickTeam" class="quick-tile-sub">2 members</div>
+              </div>
+              <span class="quick-arrow">→</span>
+            </button>
+            <button type="button" class="quick-tile" data-jump="privacy">
+              <div>
+                <div class="quick-tile-title">Privacy Policy</div>
+                <div id="quickPrivacy" class="quick-tile-sub">Configured</div>
+              </div>
+              <span class="quick-arrow">→</span>
+            </button>
           </div>
         </div>
       </section>
 
-      <!-- 6. App Update Notice -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">App Update Notice</h2>
+      <!-- Page 2: Coin Packages -->
+      <section class="section-page" data-page="packages">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Coin Packages</h2>
+            <button id="addPackageBtn" class="btn btn-gold" type="button">+ Add Package</button>
+          </div>
+          <div id="packagesList" class="repeater-list"></div>
         </div>
-        <div class="form-grid">
-          <div class="toggle-row">
-            <span class="toggle-title">updateNotice.enabled</span>
-            <label class="switch">
-              <input id="updateEnabled" type="checkbox" />
-              <span class="slider"></span>
-            </label>
+      </section>
+
+      <!-- Page 3: Store & Maintenance -->
+      <section class="section-page" data-page="store">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Store &amp; Maintenance</h2>
           </div>
-          <div class="toggle-row">
-            <span class="toggle-title">updateNotice.forceUpdate</span>
-            <label class="switch">
-              <input id="updateForce" type="checkbox" />
-              <span class="slider"></span>
-            </label>
-          </div>
-          <div class="field">
-            <label for="updateTitle">updateNotice.title</label>
-            <input id="updateTitle" type="text" maxlength="120" />
-          </div>
-          <div class="field">
-            <label for="updateMinVersionCode">updateNotice.minVersionCode</label>
-            <input id="updateMinVersionCode" type="number" min="0" step="1" value="1" />
-          </div>
-          <div class="field full">
-            <label for="updateMessage">updateNotice.message</label>
-            <textarea id="updateMessage" maxlength="1000"></textarea>
-          </div>
-          <div class="field full">
-            <label for="updateUrl">updateNotice.updateUrl</label>
-            <input id="updateUrl" type="url" maxlength="500" placeholder="https://play.google.com/store/apps/details?id=Com.skyfight.game" />
+          <div class="form-grid">
+            <div class="toggle-row">
+              <span class="toggle-title">Coin Store Enabled</span>
+              <label class="switch">
+                <input id="shopEnabled" type="checkbox" checked />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <span class="toggle-title">Maintenance Mode</span>
+              <label class="switch">
+                <input id="maintenanceEnabled" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="field full">
+              <label for="maintenanceTitle">Maintenance Title</label>
+              <input id="maintenanceTitle" type="text" maxlength="120" />
+            </div>
+            <div class="field full">
+              <label for="maintenanceMessage">Maintenance Message</label>
+              <textarea id="maintenanceMessage" maxlength="1000"></textarea>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 7. Developer Profile -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">Developer Profile</h2>
-        </div>
-        <div class="form-grid">
-          <div class="field">
-            <label for="developerName">developerName</label>
-            <input id="developerName" type="text" maxlength="120" required />
+      <!-- Page 4: Popup & Announcement -->
+      <section class="section-page" data-page="popup">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Special-Day Popup &amp; Announcement</h2>
           </div>
-          <div class="field">
-            <label for="developerTitle">developerTitle</label>
-            <input id="developerTitle" type="text" maxlength="120" required />
-          </div>
-          <div class="field full">
-            <label for="developerAbout">developerAbout</label>
-            <textarea id="developerAbout" maxlength="2000"></textarea>
-          </div>
-          <div class="field full">
-            <label for="aboutGame">aboutGame</label>
-            <textarea id="aboutGame" maxlength="2000"></textarea>
-          </div>
-          <div class="field">
-            <label for="instagramUrl">instagramUrl</label>
-            <input id="instagramUrl" type="url" maxlength="500" placeholder="https://instagram.com/..." />
-          </div>
-          <div class="field">
-            <label for="telegramUrl">telegramUrl</label>
-            <input id="telegramUrl" type="url" maxlength="500" placeholder="https://t.me/..." />
+          <div class="form-grid">
+            <div class="toggle-row full" style="grid-column: 1 / -1;">
+              <span class="toggle-title">Special-Day Popup Enabled</span>
+              <label class="switch">
+                <input id="popupEnabled" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="field">
+              <label for="popupTitle">Popup Title</label>
+              <input id="popupTitle" type="text" maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="popupButtonText">Action Button Label</label>
+              <input id="popupButtonText" type="text" maxlength="60" />
+            </div>
+            <div class="field full">
+              <label for="popupMessage">Popup Message</label>
+              <textarea id="popupMessage" maxlength="1000"></textarea>
+            </div>
+            <div class="field full">
+              <label for="popupButtonUrl">Action Button URL</label>
+              <input id="popupButtonUrl" type="url" maxlength="500" placeholder="https://..." />
+            </div>
+            <div class="field">
+              <label for="popupStartAt">Start Date &amp; Time</label>
+              <input id="popupStartAt" type="datetime-local" />
+            </div>
+            <div class="field">
+              <label for="popupEndAt">End Date &amp; Time</label>
+              <input id="popupEndAt" type="datetime-local" />
+            </div>
+
+            <div class="field full"><div class="subcard-divider"></div></div>
+
+            <div class="toggle-row full" style="grid-column: 1 / -1;">
+              <span class="toggle-title">Main Menu Announcement Enabled</span>
+              <label class="switch">
+                <input id="announcementEnabled" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="field full">
+              <label for="announcementText">Announcement Text</label>
+              <textarea id="announcementText" maxlength="1000"></textarea>
+            </div>
           </div>
         </div>
       </section>
 
-      <!-- 8. Team Members -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">Team Members</h2>
-          <button id="addMemberBtn" class="btn btn-gold" type="button">+ Add Member</button>
+      <!-- Page 5: Update Notice -->
+      <section class="section-page" data-page="update">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">App Update Notice</h2>
+          </div>
+          <div class="form-grid">
+            <div class="toggle-row">
+              <span class="toggle-title">Update Notice Enabled</span>
+              <label class="switch">
+                <input id="updateEnabled" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="toggle-row">
+              <span class="toggle-title">Force Update (Block App)</span>
+              <label class="switch">
+                <input id="updateForce" type="checkbox" />
+                <span class="slider"></span>
+              </label>
+            </div>
+            <div class="field">
+              <label for="updateTitle">Update Dialog Title</label>
+              <input id="updateTitle" type="text" maxlength="120" />
+            </div>
+            <div class="field">
+              <label for="updateMinVersionCode">Minimum Version Code</label>
+              <input id="updateMinVersionCode" type="number" min="0" step="1" value="1" />
+            </div>
+            <div class="field full">
+              <label for="updateMessage">Update Message</label>
+              <textarea id="updateMessage" maxlength="1000"></textarea>
+            </div>
+            <div class="field full">
+              <label for="updateUrl">Store / Update URL</label>
+              <input id="updateUrl" type="url" maxlength="500" placeholder="https://play.google.com/store/apps/details?id=Com.skyfight.game" />
+            </div>
+          </div>
         </div>
-        <div id="teamMembersList" class="repeater-list"></div>
       </section>
 
-      <!-- 9. Privacy Policy -->
-      <section class="card">
-        <div class="card-header">
-          <h2 class="card-title">Privacy Policy</h2>
-        </div>
-        <div class="form-grid">
-          <div class="field">
-            <label for="privacyTitle">privacyPolicy.title</label>
-            <input id="privacyTitle" type="text" maxlength="120" required />
+      <!-- Page 6: Developer Profile & Social Links -->
+      <section class="section-page" data-page="profile">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Developer Profile &amp; Social Links</h2>
           </div>
-          <div class="field">
-            <label for="privacyEffectiveDate">privacyPolicy.effectiveDate</label>
-            <input id="privacyEffectiveDate" type="text" maxlength="80" />
-          </div>
-          <div class="field full">
-            <label for="privacyContactEmail">privacyPolicy.contactEmail</label>
-            <input id="privacyContactEmail" type="email" maxlength="200" />
-          </div>
-          <div class="field full">
-            <label for="privacyText">privacyPolicy.text</label>
-            <textarea id="privacyText" class="tall" maxlength="10000" required></textarea>
+          <div class="form-grid">
+            <div class="field">
+              <label for="developerName">Developer Name</label>
+              <input id="developerName" type="text" maxlength="120" required />
+            </div>
+            <div class="field">
+              <label for="developerTitle">Developer Title</label>
+              <input id="developerTitle" type="text" maxlength="120" required />
+            </div>
+            <div class="field full">
+              <label for="developerAbout">About Developer</label>
+              <textarea id="developerAbout" maxlength="2000"></textarea>
+            </div>
+            <div class="field full">
+              <label for="aboutGame">About Sky Fight</label>
+              <textarea id="aboutGame" maxlength="2000"></textarea>
+            </div>
+            <div class="field">
+              <label for="instagramUrl">Instagram URL</label>
+              <input id="instagramUrl" type="url" maxlength="500" placeholder="https://instagram.com/..." />
+            </div>
+            <div class="field">
+              <label for="telegramUrl">Telegram URL</label>
+              <input id="telegramUrl" type="url" maxlength="500" placeholder="https://t.me/..." />
+            </div>
           </div>
         </div>
       </section>
 
-      <div class="footer-publish">
-        <button id="publishBottomBtn" class="btn btn-green" type="button">Publish Changes</button>
-      </div>
+      <!-- Page 7: Team Members -->
+      <section class="section-page" data-page="team">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Team Members</h2>
+            <button id="addMemberBtn" class="btn btn-gold" type="button">+ Add Member</button>
+          </div>
+          <div id="teamMembersList" class="repeater-list"></div>
+        </div>
+      </section>
+
+      <!-- Page 8: Privacy Policy -->
+      <section class="section-page" data-page="privacy">
+        <div class="card">
+          <div class="card-header">
+            <h2 class="card-title">Privacy Policy</h2>
+          </div>
+          <div class="form-grid">
+            <div class="field">
+              <label for="privacyTitle">Policy Title</label>
+              <input id="privacyTitle" type="text" maxlength="120" required />
+            </div>
+            <div class="field">
+              <label for="privacyEffectiveDate">Effective Date</label>
+              <input id="privacyEffectiveDate" type="text" maxlength="80" />
+            </div>
+            <div class="field full">
+              <label for="privacyContactEmail">Contact Email</label>
+              <input id="privacyContactEmail" type="email" maxlength="200" />
+            </div>
+            <div class="field full">
+              <label for="privacyText">Full Privacy Policy Text</label>
+              <textarea id="privacyText" class="tall" maxlength="10000" required></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
     </div>
   </main>
 
@@ -821,10 +1123,15 @@
     let packages = [];
     let teamMembers = [];
     let isPublishing = false;
+    let lastSavedFormJson = "";
+    let hasUnsavedChanges = false;
+    let activeSection = "dashboard";
 
     const el = (id) => document.getElementById(id);
 
     const statusBanner = el("statusBanner");
+    const unsavedBar = el("unsavedBar");
+    const dirtyPill = el("dirtyPill");
     const verifyBar = el("verifyBar");
     const sendVerifyBtn = el("sendVerifyBtn");
     const reloadAuthBtn = el("reloadAuthBtn");
@@ -832,11 +1139,30 @@
     const dashboardSection = el("dashboardSection");
     const adminEmailChip = el("adminEmailChip");
     const publishTopBtn = el("publishTopBtn");
-    const publishBottomBtn = el("publishBottomBtn");
+    const publishInlineBtn = el("publishInlineBtn");
     const logoutBtn = el("logoutBtn");
     const refreshBtn = el("refreshBtn");
     const packagesList = el("packagesList");
     const teamMembersList = el("teamMembersList");
+
+    function showSection(sectionName) {
+      activeSection = sectionName;
+      document.querySelectorAll(".nav-btn[data-section]").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.section === sectionName);
+      });
+      document.querySelectorAll(".section-page[data-page]").forEach((page) => {
+        page.classList.toggle("active", page.dataset.page === sectionName);
+      });
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    document.querySelectorAll(".nav-btn[data-section]").forEach((btn) => {
+      btn.addEventListener("click", () => showSection(btn.dataset.section));
+    });
+
+    document.querySelectorAll(".quick-tile[data-jump]").forEach((tile) => {
+      tile.addEventListener("click", () => showSection(tile.dataset.jump));
+    });
 
     function showBanner(type, message) {
       statusBanner.className = `banner show ${type}`;
@@ -881,12 +1207,6 @@
       return date.toISOString();
     }
 
-    function updateOverviewStats(version, count, updatedAt) {
-      el("statVersion").textContent = version > 0 ? `v${version}` : "v0 (New)";
-      el("statPackageCount").textContent = String(count);
-      el("statUpdatedAt").textContent = formatTimestamp(updatedAt);
-    }
-
     function escapeHtml(value) {
       return String(value ?? "")
         .replaceAll("&", "&amp;")
@@ -895,12 +1215,124 @@
         .replaceAll('"', "&quot;");
     }
 
+    function updateDashboardSummary(updatedAt = null) {
+      el("statVersion").textContent = liveVersion > 0 ? `v${liveVersion}` : "v0 (New)";
+      el("statPackageCount").textContent = String(packages.length);
+      if (updatedAt !== null) {
+        el("statUpdatedAt").textContent = formatTimestamp(updatedAt);
+      }
+
+      const shopOn = Boolean(el("shopEnabled").checked);
+      const maintOn = Boolean(el("maintenanceEnabled").checked);
+      const storeBadge = el("statStoreStatus");
+      if (maintOn) {
+        storeBadge.className = "status-badge warn";
+        storeBadge.textContent = "Maintenance";
+      } else if (shopOn) {
+        storeBadge.className = "status-badge ok";
+        storeBadge.textContent = "Store Open";
+      } else {
+        storeBadge.className = "status-badge off";
+        storeBadge.textContent = "Store Off";
+      }
+
+      el("quickPackages").textContent = `${packages.length} package${packages.length === 1 ? "" : "s"}`;
+      el("quickMaintenance").textContent = maintOn
+        ? `Maintenance ON (${el("maintenanceTitle").value.trim() || "Maintenance"})`
+        : (shopOn ? "Store Open" : "Store Disabled");
+      const popupOn = Boolean(el("popupEnabled").checked);
+      const annOn = Boolean(el("announcementEnabled").checked);
+      el("quickPopup").textContent = `Popup: ${popupOn ? "ON" : "OFF"} • Banner: ${annOn ? "ON" : "OFF"}`;
+      const updOn = Boolean(el("updateEnabled").checked);
+      el("quickUpdate").textContent = updOn
+        ? `Active (min v${el("updateMinVersionCode").value || "1"}${el("updateForce").checked ? ", Force" : ""})`
+        : "Disabled";
+      el("quickProfile").textContent = el("developerName").value.trim() || DEFAULT_PROFILE.developerName;
+      el("quickTeam").textContent = `${teamMembers.length} member${teamMembers.length === 1 ? "" : "s"}`;
+      el("quickPrivacy").textContent = el("privacyEffectiveDate").value.trim() || "Configured";
+    }
+
+    function readRawFormSnapshot() {
+      return {
+        shopEnabled: Boolean(el("shopEnabled").checked),
+        maintenance: {
+          enabled: Boolean(el("maintenanceEnabled").checked),
+          title: el("maintenanceTitle").value,
+          message: el("maintenanceMessage").value
+        },
+        popup: {
+          enabled: Boolean(el("popupEnabled").checked),
+          title: el("popupTitle").value,
+          message: el("popupMessage").value,
+          buttonText: el("popupButtonText").value,
+          buttonUrl: el("popupButtonUrl").value,
+          startAt: el("popupStartAt").value,
+          endAt: el("popupEndAt").value
+        },
+        announcement: {
+          enabled: Boolean(el("announcementEnabled").checked),
+          text: el("announcementText").value
+        },
+        updateNotice: {
+          enabled: Boolean(el("updateEnabled").checked),
+          title: el("updateTitle").value,
+          message: el("updateMessage").value,
+          minVersionCode: el("updateMinVersionCode").value,
+          updateUrl: el("updateUrl").value,
+          forceUpdate: Boolean(el("updateForce").checked)
+        },
+        packages: packages.map((p) => ({
+          productId: p.productId,
+          coins: p.coins,
+          bonusCoins: p.bonusCoins,
+          price: p.price,
+          currency: p.currency,
+          badge: p.badge
+        })),
+        developerName: el("developerName").value,
+        developerTitle: el("developerTitle").value,
+        developerAbout: el("developerAbout").value,
+        aboutGame: el("aboutGame").value,
+        instagramUrl: el("instagramUrl").value,
+        telegramUrl: el("telegramUrl").value,
+        teamMembers: teamMembers.map((m) => ({
+          name: m.name,
+          role: m.role,
+          about: m.about
+        })),
+        privacyPolicy: {
+          title: el("privacyTitle").value,
+          effectiveDate: el("privacyEffectiveDate").value,
+          contactEmail: el("privacyContactEmail").value,
+          text: el("privacyText").value
+        }
+      };
+    }
+
+    function updateDirtyState() {
+      updateDashboardSummary();
+      if (!currentUser || !lastSavedFormJson) {
+        hasUnsavedChanges = false;
+        unsavedBar.classList.add("hidden");
+        dirtyPill.classList.add("hidden");
+        return;
+      }
+      hasUnsavedChanges = JSON.stringify(readRawFormSnapshot()) !== lastSavedFormJson;
+      unsavedBar.classList.toggle("hidden", !hasUnsavedChanges);
+      dirtyPill.classList.toggle("hidden", !hasUnsavedChanges);
+    }
+
+    function markBaselineClean() {
+      lastSavedFormJson = JSON.stringify(readRawFormSnapshot());
+      updateDirtyState();
+    }
+
     function renderPackages() {
       packagesList.innerHTML = "";
       if (packages.length === 0) {
         const empty = document.createElement("div");
         empty.style.color = "var(--muted)";
-        empty.style.fontSize = "13px";
+        empty.style.fontSize = "14px";
         empty.textContent = "No packages configured.";
         packagesList.appendChild(empty);
         return;
@@ -920,27 +1352,27 @@
           </div>
           <div class="pkg-fields">
             <div class="field">
-              <label>productId</label>
+              <label>Product ID</label>
               <input type="text" data-field="productId" maxlength="128" value="${escapeHtml(pkg.productId)}" />
             </div>
             <div class="field">
-              <label>coins</label>
+              <label>Coins</label>
               <input type="number" data-field="coins" min="1" step="1" value="${escapeHtml(pkg.coins)}" />
             </div>
             <div class="field">
-              <label>bonusCoins</label>
+              <label>Bonus Coins</label>
               <input type="number" data-field="bonusCoins" min="0" step="1" value="${escapeHtml(pkg.bonusCoins)}" />
             </div>
             <div class="field">
-              <label>price</label>
+              <label>Price</label>
               <input type="number" data-field="price" min="0" step="0.01" value="${escapeHtml(pkg.price)}" />
             </div>
             <div class="field">
-              <label>currency</label>
+              <label>Currency</label>
               <input type="text" data-field="currency" maxlength="10" value="${escapeHtml(pkg.currency)}" />
             </div>
             <div class="field">
-              <label>badge</label>
+              <label>Badge</label>
               <input type="text" data-field="badge" maxlength="40" value="${escapeHtml(pkg.badge)}" />
             </div>
           </div>
@@ -954,6 +1386,7 @@
             } else {
               packages[index][field] = event.target.value;
             }
+            updateDirtyState();
           });
         });
 
@@ -963,12 +1396,15 @@
             if (action === "up" && index > 0) {
               [packages[index - 1], packages[index]] = [packages[index], packages[index - 1]];
               renderPackages();
+              updateDirtyState();
             } else if (action === "down" && index < packages.length - 1) {
               [packages[index], packages[index + 1]] = [packages[index + 1], packages[index]];
               renderPackages();
+              updateDirtyState();
             } else if (action === "delete") {
               packages.splice(index, 1);
               renderPackages();
+              updateDirtyState();
             }
           });
         });
@@ -982,7 +1418,7 @@
       if (teamMembers.length === 0) {
         const empty = document.createElement("div");
         empty.style.color = "var(--muted)";
-        empty.style.fontSize = "13px";
+        empty.style.fontSize = "14px";
         empty.textContent = "No team members configured.";
         teamMembersList.appendChild(empty);
         return;
@@ -1002,15 +1438,15 @@
           </div>
           <div class="member-fields">
             <div class="field">
-              <label>name</label>
+              <label>Name</label>
               <input type="text" data-field="name" maxlength="120" value="${escapeHtml(member.name)}" />
             </div>
             <div class="field">
-              <label>role</label>
+              <label>Role</label>
               <input type="text" data-field="role" maxlength="120" value="${escapeHtml(member.role)}" />
             </div>
             <div class="field full">
-              <label>about</label>
+              <label>About</label>
               <textarea data-field="about" maxlength="1000">${escapeHtml(member.about)}</textarea>
             </div>
           </div>
@@ -1019,6 +1455,7 @@
         row.querySelectorAll("[data-field]").forEach((input) => {
           input.addEventListener("input", (event) => {
             teamMembers[index][event.target.dataset.field] = event.target.value;
+            updateDirtyState();
           });
         });
 
@@ -1028,12 +1465,15 @@
             if (action === "up" && index > 0) {
               [teamMembers[index - 1], teamMembers[index]] = [teamMembers[index], teamMembers[index - 1]];
               renderTeamMembers();
+              updateDirtyState();
             } else if (action === "down" && index < teamMembers.length - 1) {
               [teamMembers[index], teamMembers[index + 1]] = [teamMembers[index + 1], teamMembers[index]];
               renderTeamMembers();
+              updateDirtyState();
             } else if (action === "delete") {
               teamMembers.splice(index, 1);
               renderTeamMembers();
+              updateDirtyState();
             }
           });
         });
@@ -1143,7 +1583,8 @@
 
       renderPackages();
       renderTeamMembers();
-      updateOverviewStats(liveVersion, packages.length, data.updatedAt ?? null);
+      updateDashboardSummary(data.updatedAt ?? null);
+      markBaselineClean();
     }
 
     async function loadLiveConfig(showToast = false) {
@@ -1197,19 +1638,19 @@
 
       const developerName = el("developerName").value.trim();
       const developerTitle = el("developerTitle").value.trim();
-      if (!developerName) throw new Error("developerName is required.");
-      if (!developerTitle) throw new Error("developerTitle is required.");
+      if (!developerName) throw new Error("Developer Name is required.");
+      if (!developerTitle) throw new Error("Developer Title is required.");
 
       const instagramUrl = el("instagramUrl").value.trim();
       const telegramUrl = el("telegramUrl").value.trim();
-      if (!isValidHttpUrl(instagramUrl)) throw new Error("instagramUrl must start with http:// or https://");
-      if (!isValidHttpUrl(telegramUrl)) throw new Error("telegramUrl must start with http:// or https://");
+      if (!isValidHttpUrl(instagramUrl)) throw new Error("Instagram URL must start with http:// or https://");
+      if (!isValidHttpUrl(telegramUrl)) throw new Error("Telegram URL must start with http:// or https://");
 
       const maintenanceEnabled = Boolean(el("maintenanceEnabled").checked);
       const maintenanceTitle = el("maintenanceTitle").value.trim();
       const maintenanceMessage = el("maintenanceMessage").value.trim();
       if (maintenanceEnabled && !maintenanceTitle && !maintenanceMessage) {
-        throw new Error("Enter maintenance title or message when maintenance is enabled.");
+        throw new Error("Enter a maintenance title or message when maintenance is enabled.");
       }
 
       const popupEnabled = Boolean(el("popupEnabled").checked);
@@ -1220,22 +1661,22 @@
       const popupStartAt = localInputToIso(el("popupStartAt").value);
       const popupEndAt = localInputToIso(el("popupEndAt").value);
       if (!isValidHttpUrl(popupButtonUrl)) {
-        throw new Error("popup.buttonUrl must start with http:// or https://");
+        throw new Error("Popup Action Button URL must start with http:// or https://");
       }
       if (popupEnabled) {
-        if (!popupTitle) throw new Error("popup.title is required when popup is enabled.");
+        if (!popupTitle) throw new Error("Popup Title is required when popup is enabled.");
         if (!popupStartAt || !popupEndAt) {
-          throw new Error("popup.startAt and popup.endAt are required when popup is enabled.");
+          throw new Error("Popup Start Date & Time and End Date & Time are required when popup is enabled.");
         }
       }
       if (popupStartAt && popupEndAt && Date.parse(popupEndAt) <= Date.parse(popupStartAt)) {
-        throw new Error("popup.endAt must be after popup.startAt.");
+        throw new Error("Popup End Date & Time must be after Start Date & Time.");
       }
 
       const announcementEnabled = Boolean(el("announcementEnabled").checked);
       const announcementText = el("announcementText").value.trim();
       if (announcementEnabled && !announcementText) {
-        throw new Error("announcement.text is required when announcement is enabled.");
+        throw new Error("Announcement Text is required when announcement is enabled.");
       }
 
       const updateEnabled = Boolean(el("updateEnabled").checked);
@@ -1245,23 +1686,23 @@
       const updateMinVersionCode = Number(el("updateMinVersionCode").value);
       const updateUrl = el("updateUrl").value.trim();
       if (!Number.isInteger(updateMinVersionCode) || updateMinVersionCode < 0) {
-        throw new Error("updateNotice.minVersionCode must be a whole number >= 0.");
+        throw new Error("Minimum Version Code must be a whole number >= 0.");
       }
       if (!isValidHttpUrl(updateUrl)) {
-        throw new Error("updateNotice.updateUrl must start with http:// or https://");
+        throw new Error("Update URL must start with http:// or https://");
       }
       if (updateEnabled && !updateTitle) {
-        throw new Error("updateNotice.title is required when update notice is enabled.");
+        throw new Error("Update Dialog Title is required when update notice is enabled.");
       }
 
       const privacyTitle = el("privacyTitle").value.trim();
       const privacyEffectiveDate = el("privacyEffectiveDate").value.trim();
       const privacyContactEmail = el("privacyContactEmail").value.trim();
       const privacyText = el("privacyText").value.trim();
-      if (!privacyTitle) throw new Error("privacyPolicy.title is required.");
-      if (!privacyText) throw new Error("privacyPolicy.text is required.");
+      if (!privacyTitle) throw new Error("Privacy Policy Title is required.");
+      if (!privacyText) throw new Error("Privacy Policy Text is required.");
       if (privacyContactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(privacyContactEmail)) {
-        throw new Error("privacyPolicy.contactEmail must be a valid email address.");
+        throw new Error("Contact Email must be a valid email address.");
       }
 
       if (packages.length > 50) throw new Error("Maximum 50 coin packages allowed.");
@@ -1270,36 +1711,36 @@
         const num = idx + 1;
         const productId = String(pkg.productId ?? "").trim();
         if (!productId || productId.length > 128 || /\s/.test(productId)) {
-          throw new Error(`Package #${num}: productId must be non-empty without spaces.`);
+          throw new Error(`Package #${num}: Product ID must be non-empty without spaces.`);
         }
         if (seenProductIds.has(productId)) {
-          throw new Error(`Package #${num}: duplicate productId "${productId}".`);
+          throw new Error(`Package #${num}: duplicate Product ID "${productId}".`);
         }
         seenProductIds.add(productId);
 
         const coins = Number(pkg.coins);
         if (!Number.isInteger(coins) || coins <= 0) {
-          throw new Error(`Package #${num}: coins must be a whole number > 0.`);
+          throw new Error(`Package #${num}: Coins must be a whole number > 0.`);
         }
 
         const bonusCoins = pkg.bonusCoins === "" ? 0 : Number(pkg.bonusCoins);
         if (!Number.isInteger(bonusCoins) || bonusCoins < 0) {
-          throw new Error(`Package #${num}: bonusCoins must be a whole number >= 0.`);
+          throw new Error(`Package #${num}: Bonus Coins must be a whole number >= 0.`);
         }
 
         const price = Number(pkg.price);
         if (!Number.isFinite(price) || price < 0) {
-          throw new Error(`Package #${num}: price must be >= 0.`);
+          throw new Error(`Package #${num}: Price must be >= 0.`);
         }
 
         const currency = String(pkg.currency ?? "USD").trim().toUpperCase();
         if (!currency || currency.length > 10) {
-          throw new Error(`Package #${num}: currency is required.`);
+          throw new Error(`Package #${num}: Currency is required.`);
         }
 
         const badge = String(pkg.badge ?? "").trim();
         if (badge.length > 40) {
-          throw new Error(`Package #${num}: badge max length is 40.`);
+          throw new Error(`Package #${num}: Badge max length is 40.`);
         }
 
         return {
@@ -1319,13 +1760,13 @@
         const role = String(m.role ?? "").trim();
         const about = String(m.about ?? "").trim();
         if (!name || name.length > 120) {
-          throw new Error(`Team Member #${num}: name is required (max 120 chars).`);
+          throw new Error(`Team Member #${num}: Name is required (max 120 chars).`);
         }
         if (role.length > 120) {
-          throw new Error(`Team Member #${num}: role max length is 120.`);
+          throw new Error(`Team Member #${num}: Role max length is 120.`);
         }
         if (about.length > 1000) {
-          throw new Error(`Team Member #${num}: about max length is 1000.`);
+          throw new Error(`Team Member #${num}: About max length is 1000.`);
         }
         return { name, role, about };
       });
@@ -1446,14 +1887,15 @@
         payload = validateAndBuildPayload();
       } catch (validationErr) {
         showBanner("error", validationErr.message);
+        window.scrollTo({ top: 0, behavior: "smooth" });
         return;
       }
 
       isPublishing = true;
       publishTopBtn.disabled = true;
-      publishBottomBtn.disabled = true;
+      publishInlineBtn.disabled = true;
       publishTopBtn.textContent = "Publishing...";
-      publishBottomBtn.textContent = "Publishing...";
+      publishInlineBtn.textContent = "Publishing...";
 
       try {
         await setDoc(configRef, payload);
@@ -1478,11 +1920,25 @@
       } finally {
         isPublishing = false;
         publishTopBtn.disabled = !currentUser;
-        publishBottomBtn.disabled = !currentUser;
+        publishInlineBtn.disabled = !currentUser;
         publishTopBtn.textContent = "Publish";
-        publishBottomBtn.textContent = "Publish Changes";
+        publishInlineBtn.textContent = "Publish Now";
+        window.scrollTo({ top: 0, behavior: "smooth" });
       }
     }
+
+    // Track dirty state on all static dashboard inputs & toggles
+    dashboardSection.querySelectorAll("input, textarea").forEach((input) => {
+      input.addEventListener("input", updateDirtyState);
+      input.addEventListener("change", updateDirtyState);
+    });
+
+    window.addEventListener("beforeunload", (event) => {
+      if (hasUnsavedChanges) {
+        event.preventDefault();
+        event.returnValue = "";
+      }
+    });
 
     el("loginForm").addEventListener("submit", async (event) => {
       event.preventDefault();
@@ -1505,11 +1961,19 @@
     });
 
     logoutBtn.addEventListener("click", async () => {
+      if (hasUnsavedChanges && !window.confirm("You have unsaved changes. Sign out and discard them?")) {
+        return;
+      }
       clearBanner();
+      lastSavedFormJson = "";
+      hasUnsavedChanges = false;
       await signOut(auth);
     });
 
     refreshBtn.addEventListener("click", () => {
+      if (hasUnsavedChanges && !window.confirm("You have unsaved changes. Refresh from server and discard them?")) {
+        return;
+      }
       clearBanner();
       loadLiveConfig(true);
     });
@@ -1524,6 +1988,7 @@
         badge: ""
       });
       renderPackages();
+      updateDirtyState();
     });
 
     el("addMemberBtn").addEventListener("click", () => {
@@ -1533,10 +1998,11 @@
         about: ""
       });
       renderTeamMembers();
+      updateDirtyState();
     });
 
     publishTopBtn.addEventListener("click", publishConfig);
-    publishBottomBtn.addEventListener("click", publishConfig);
+    publishInlineBtn.addEventListener("click", publishConfig);
 
     sendVerifyBtn.addEventListener("click", async () => {
       if (!auth.currentUser) return;
@@ -1575,12 +2041,13 @@
         publishTopBtn.classList.remove("hidden");
         logoutBtn.classList.remove("hidden");
         publishTopBtn.disabled = false;
-        publishBottomBtn.disabled = false;
+        publishInlineBtn.disabled = false;
         if (!user.emailVerified) {
           verifyBar.classList.remove("hidden");
         } else {
           verifyBar.classList.add("hidden");
         }
+        showSection("dashboard");
         await loadLiveConfig(false);
       } else {
         loginSection.classList.remove("hidden");
@@ -1590,7 +2057,9 @@
         publishTopBtn.classList.add("hidden");
         logoutBtn.classList.add("hidden");
         publishTopBtn.disabled = true;
-        publishBottomBtn.disabled = true;
+        publishInlineBtn.disabled = true;
+        lastSavedFormJson = "";
+        updateDirtyState();
       }
     });
 
