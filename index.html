@@ -1,1164 +1,1600 @@
-<!doctype html>
-<html lang="bn">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="color-scheme" content="light dark" />
-    <link rel="icon" href="data:," />
-    <title>Sky Fight Admin Panel</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&display=swap"
-      rel="stylesheet"
-    />
-    <style>
-      :root {
-        color-scheme: light;
-        --bg: #f4f1ea;
-        --surface: #fffdf8;
-        --surface-2: #efe9dc;
-        --ink: #1d2733;
-        --ink-soft: #4c5a68;
-        --line: #ddd3bf;
-        --gold: #b97e10;
-        --gold-strong: #96650a;
-        --gold-soft: #f7ead0;
-        --green: #1e7d46;
-        --green-soft: #e2f2e7;
-        --red: #b3372c;
-        --red-soft: #fbe9e6;
-        --amber: #9a6a00;
-        --amber-soft: #fdf3d7;
-        --btn-ink: #ffffff;
-        --shadow: 0 1px 2px rgba(60, 45, 10, 0.08), 0 4px 14px rgba(60, 45, 10, 0.06);
-        --radius: 14px;
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sky Fight Admin</title>
+  <style>
+    :root {
+      --bg-deep: #070e1c;
+      --bg-navy: #0e192d;
+      --bg-card: #12213b;
+      --bg-input: #091324;
+      --border: #233a62;
+      --border-focus: #ffd629;
+      --gold: #ffd629;
+      --gold-dim: #e0b414;
+      --green: #24c75a;
+      --red: #ef4444;
+      --red-dim: rgba(239, 68, 68, 0.16);
+      --text: #f4f7fd;
+      --muted: #93a7c8;
+      --radius: 14px;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      background: radial-gradient(circle at top right, #182f57 0%, var(--bg-deep) 56%);
+      color: var(--text);
+      min-height: 100vh;
+      line-height: 1.45;
+      padding-bottom: 56px;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(8, 16, 32, 0.94);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .topbar-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 12px 18px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-badge {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--gold), #f59e0b);
+      color: #091324;
+      font-weight: 900;
+      font-size: 16px;
+      display: grid;
+      place-items: center;
+      letter-spacing: 0.4px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: 0.2px;
+    }
+
+    .brand-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .topbar-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .user-chip {
+      font-size: 12px;
+      color: var(--gold);
+      background: rgba(255, 214, 41, 0.1);
+      border: 1px solid rgba(255, 214, 41, 0.35);
+      padding: 6px 11px;
+      border-radius: 999px;
+      max-width: 240px;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+      padding: 18px;
+      display: grid;
+      gap: 18px;
+    }
+
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+    }
+
+    .stat-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px 16px;
+    }
+
+    .stat-label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+
+    .stat-value {
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--gold);
+    }
+
+    .stat-value.small {
+      font-size: 14px;
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card-header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 12px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.2px;
+    }
+
+    .auth-card {
+      max-width: 420px;
+      width: 100%;
+      margin: 28px auto;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 14px;
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+    }
+
+    input[type="text"],
+    input[type="email"],
+    input[type="password"],
+    input[type="number"],
+    input[type="url"],
+    input[type="datetime-local"],
+    textarea {
+      width: 100%;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      color: var(--text);
+      padding: 10px 12px;
+      font-size: 14px;
+      font-family: inherit;
+      outline: none;
+      transition: border-color 0.15s ease;
+    }
+
+    input[type="datetime-local"] {
+      color-scheme: dark;
+    }
+
+    textarea {
+      min-height: 76px;
+      resize: vertical;
+    }
+
+    textarea.tall {
+      min-height: 220px;
+      line-height: 1.5;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--border-focus);
+    }
+
+    .toggle-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .toggle-title {
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .switch {
+      position: relative;
+      display: inline-block;
+      width: 48px;
+      height: 26px;
+      flex-shrink: 0;
+    }
+
+    .switch input {
+      opacity: 0;
+      width: 0;
+      height: 0;
+    }
+
+    .slider {
+      position: absolute;
+      cursor: pointer;
+      inset: 0;
+      background-color: #2b3f66;
+      transition: 0.2s;
+      border-radius: 999px;
+    }
+
+    .slider::before {
+      position: absolute;
+      content: "";
+      height: 20px;
+      width: 20px;
+      left: 3px;
+      bottom: 3px;
+      background-color: #ffffff;
+      transition: 0.2s;
+      border-radius: 50%;
+    }
+
+    .switch input:checked + .slider {
+      background-color: var(--green);
+    }
+
+    .switch input:checked + .slider::before {
+      transform: translateX(22px);
+    }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      min-height: 40px;
+      transition: transform 0.1s ease, opacity 0.15s ease;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+
+    .btn-gold {
+      background: var(--gold);
+      color: #091324;
+    }
+
+    .btn-green {
+      background: var(--green);
+      color: #05220e;
+    }
+
+    .btn-secondary {
+      background: #1b2f52;
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-danger {
+      background: var(--red-dim);
+      color: #fca5a5;
+      border: 1px solid rgba(239, 68, 68, 0.4);
+    }
+
+    .btn-icon {
+      padding: 6px 10px;
+      min-height: 36px;
+      min-width: 36px;
+      font-size: 14px;
+    }
+
+    .repeater-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .item-row {
+      background: var(--bg-input);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      gap: 12px;
+    }
+
+    .item-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .item-index {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .item-controls {
+      display: flex;
+      gap: 6px;
+    }
+
+    .pkg-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+      gap: 10px;
+    }
+
+    .member-fields {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+    }
+
+    .banner {
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13px;
+      font-weight: 600;
+      display: none;
+    }
+
+    .banner.show {
+      display: block;
+    }
+
+    .banner.success {
+      background: rgba(36, 199, 90, 0.16);
+      border: 1px solid var(--green);
+      color: #86efac;
+    }
+
+    .banner.error {
+      background: var(--red-dim);
+      border: 1px solid var(--red);
+      color: #fca5a5;
+    }
+
+    .banner.info {
+      background: rgba(255, 214, 41, 0.12);
+      border: 1px solid rgba(255, 214, 41, 0.5);
+      color: var(--gold);
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .footer-publish {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+      gap: 10px;
+    }
+
+    @media (max-width: 640px) {
+      .topbar-inner {
+        padding: 12px 14px;
       }
-      @media (prefers-color-scheme: dark) {
-        :root {
-          color-scheme: dark;
-          --bg: #10151d;
-          --surface: #18202c;
-          --surface-2: #1f2939;
-          --ink: #eef2f6;
-          --ink-soft: #a7b4c2;
-          --line: #2e3b4e;
-          --gold: #e0a83c;
-          --gold-strong: #f0bc55;
-          --gold-soft: #2c2413;
-          --green: #4cc27e;
-          --green-soft: #14301f;
-          --red: #f08a7d;
-          --red-soft: #3a1d19;
-          --amber: #e8bd55;
-          --amber-soft: #33290f;
-          --btn-ink: #171106;
-          --shadow: 0 1px 2px rgba(0, 0, 0, 0.4), 0 4px 14px rgba(0, 0, 0, 0.3);
-        }
+      .container {
+        padding: 12px;
       }
-      * { box-sizing: border-box; }
-      html { -webkit-text-size-adjust: 100%; }
-      body {
-        margin: 0;
-        background: var(--bg);
-        color: var(--ink);
-        font-family: "Hind Siliguri", "Noto Sans Bengali", system-ui, sans-serif;
-        font-size: 16px;
-        line-height: 1.55;
-      }
-      button, input, select, textarea { font: inherit; color: inherit; }
-      button, [role="button"], select, summary,
-      input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
-      main {
-        max-width: 880px;
-        margin: 0 auto;
-        padding: 20px 16px 64px;
-      }
-      h1 {
-        font-size: 1.55rem;
-        line-height: 1.25;
-        margin: 4px 0 2px;
-        font-weight: 700;
-      }
-      h2 {
-        font-size: 1.15rem;
-        margin: 0 0 4px;
-        font-weight: 700;
-        display: flex;
-        align-items: center;
-        gap: 8px;
-      }
-      .sub { color: var(--ink-soft); margin: 0 0 18px; font-size: 0.98rem; }
-      section.card {
-        background: var(--surface);
-        border: 1px solid var(--line);
-        border-radius: var(--radius);
-        box-shadow: var(--shadow);
-        padding: 18px;
-        margin: 0 0 18px;
-      }
-      .hint { color: var(--ink-soft); font-size: 0.92rem; margin: 2px 0 12px; }
-      .coin-dot {
-        width: 22px; height: 22px; border-radius: 50%;
-        background: radial-gradient(circle at 35% 32%, #ffe9a8, var(--gold) 62%, var(--gold-strong));
-        border: 2px solid var(--gold-strong);
-        display: inline-block; flex: none;
-      }
-      /* status strip */
-      .status-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-        gap: 10px;
-        margin: 12px 0;
-      }
-      .stat {
-        background: var(--surface-2);
-        border-radius: 10px;
-        padding: 10px 12px;
-      }
-      .stat .k { font-size: 0.82rem; color: var(--ink-soft); }
-      .stat .v { font-size: 1.12rem; font-weight: 700; }
-      .badge {
-        display: inline-flex; align-items: center; gap: 6px;
-        padding: 4px 12px; border-radius: 999px;
-        font-size: 0.88rem; font-weight: 600;
-      }
-      .badge.ok { background: var(--green-soft); color: var(--green); }
-      .badge.warn { background: var(--amber-soft); color: var(--amber); }
-      .badge.err { background: var(--red-soft); color: var(--red); }
-      .badge.neutral { background: var(--surface-2); color: var(--ink-soft); }
-      /* buttons */
-      .btn {
-        appearance: none; border: 1px solid var(--line);
-        background: var(--surface-2); color: var(--ink);
-        border-radius: 10px; padding: 8px 16px;
-        font-weight: 600; cursor: pointer;
-        display: inline-flex; align-items: center; gap: 8px;
-      }
-      .btn:active { transform: translateY(1px); }
-      .btn.primary {
-        background: var(--gold); border-color: var(--gold-strong);
-        color: var(--btn-ink); font-size: 1.02rem; padding: 10px 22px;
-      }
-      .btn.danger { color: var(--red); }
-      .btn.small { padding: 4px 10px; font-size: 0.9rem; min-height: 2.25rem; }
-      .btn[disabled] { opacity: 0.55; cursor: wait; }
-      .btn-row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; }
-      /* fields */
-      label.field { display: block; margin: 0 0 12px; }
-      label.field > span {
-        display: block; font-size: 0.88rem; font-weight: 600;
-        color: var(--ink-soft); margin-bottom: 4px;
-      }
-      input[type="text"], input[type="number"], input[type="password"],
-      input[type="email"], select, textarea {
-        width: 100%; padding: 9px 12px;
-        border: 1px solid var(--line); border-radius: 10px;
-        background: var(--surface); color: var(--ink);
-      }
-      input:focus, select:focus, textarea:focus, button:focus-visible {
-        outline: 2px solid var(--gold); outline-offset: 1px;
-      }
-      .mono { font-family: "JetBrains Mono", ui-monospace, monospace; font-size: 0.9em; }
-      /* package cards */
-      .pkg {
-        border: 1px solid var(--line);
-        border-radius: 12px;
+      .card {
         padding: 14px;
-        margin: 0 0 12px;
-        background: var(--surface);
       }
-      .pkg-head {
-        display: flex; align-items: center; gap: 10px;
-        margin-bottom: 10px; flex-wrap: wrap;
+      .topbar-actions {
+        width: 100%;
+        justify-content: flex-end;
       }
-      .pkg-title { font-weight: 700; font-size: 1.05rem; }
-      .pkg-head .spacer { flex: 1; }
-      .pkg-grid {
-        display: grid;
-        grid-template-columns: repeat(auto-fit, minmax(128px, 1fr));
-        gap: 10px;
-      }
-      .pkg-grid label.field { margin: 0; }
-      .icon-btn {
-        width: 40px; height: 40px; min-height: 40px;
-        display: inline-flex; align-items: center; justify-content: center;
-        border: 1px solid var(--line); border-radius: 10px;
-        background: var(--surface-2); cursor: pointer; font-size: 1rem;
-      }
-      /* switch */
-      .switch-row {
-        display: flex; align-items: center; gap: 12px;
-        padding: 10px 0;
-      }
-      .switch-row .txt { flex: 1; }
-      .switch-row .txt b { display: block; }
-      .switch-row .txt small { color: var(--ink-soft); }
-      button.switch {
-        width: 56px; height: 34px; min-height: 34px; flex: none;
-        border-radius: 999px; border: 1px solid var(--line);
-        background: var(--surface-2); position: relative; cursor: pointer;
-        padding: 0;
-      }
-      button.switch::after {
-        content: ""; position: absolute; top: 3px; left: 3px;
-        width: 26px; height: 26px; border-radius: 50%;
-        background: var(--surface); border: 1px solid var(--line);
-        transition: left 0.15s ease;
-      }
-      button.switch[aria-checked="true"] { background: var(--green); border-color: var(--green); }
-      button.switch[aria-checked="true"]::after { left: 25px; }
-      @media (prefers-reduced-motion: reduce) {
-        button.switch::after { transition: none; }
-        .btn:active { transform: none; }
-      }
-      /* messages */
-      .msg {
-        border-radius: 10px; padding: 10px 14px; margin: 12px 0 0;
-        font-size: 0.95rem; display: none;
-      }
-      .msg.show { display: block; }
-      .msg.ok { background: var(--green-soft); color: var(--green); }
-      .msg.err { background: var(--red-soft); color: var(--red); }
-      .msg.info { background: var(--gold-soft); color: var(--ink); }
-      /* steps */
-      ol.steps { margin: 8px 0 4px; padding-left: 22px; }
-      ol.steps li { margin: 0 0 8px; }
-      pre.json {
-        background: var(--surface-2); border: 1px solid var(--line);
-        border-radius: 10px; padding: 12px; overflow-x: auto;
-        font-family: "JetBrains Mono", ui-monospace, monospace;
-        font-size: 0.78rem; line-height: 1.5; max-height: 420px; overflow-y: auto;
-        white-space: pre;
-      }
-      details summary { cursor: pointer; font-weight: 600; padding: 6px 0; }
-      .divider { border: none; border-top: 1px solid var(--line); margin: 16px 0; }
-      .warn-box {
-        background: var(--amber-soft); border-radius: 10px;
-        padding: 10px 14px; font-size: 0.93rem; margin: 10px 0;
-      }
-    </style>
-  </head>
-  <body>
-    <main>
-      <h1><span class="coin-dot" aria-hidden="true"></span> Sky Fight — অ্যাডমিন প্যানেল</h1>
-      <p class="sub">
-        এই প্যানেলটা সম্পূর্ণ তোমার নিজের — Muse-এর ভিতরে আটকে নেই। এটা সরাসরি তোমার নিজের
-        Firebase-এর সাথে কথা বলে: কয়েন প্যাকেজ, দোকানের সেটিংস, ডেভেলপার প্রোফাইলের সব লেখা
-        আর Instagram / Telegram লিংক — সব এখান থেকে বদলাও, তারপর অ্যাডমিন পাসওয়ার্ড দিয়ে
-        পাবলিশ করলেই অ্যাপে চলে যাবে, নতুন APK লাগবে না। নিচে থেকে এই প্যানেলের ফাইলটা
-        ডাউনলোড করে নিজের হোস্টিংয়ে বসিয়ে নিজের লিংকও বানাতে পারবে।
-      </p>
-
-      <!-- 1. Live status -->
-      <section class="card" aria-labelledby="h-status">
-        <h2 id="h-status">Firebase-এর বর্তমান অবস্থা</h2>
-        <p class="hint">গেম এখন Firebase থেকে ঠিক যা পড়ছে, সেটাই এখানে দেখা যাচ্ছে।</p>
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <div class="brand-badge">SF</div>
         <div>
-          <span class="badge neutral" id="syncBadge">যাচাই হচ্ছে…</span>
+          <div class="brand-title">Sky Fight Admin</div>
+          <div class="brand-sub">sky-fight-67997 • (default) • config/coin_shop</div>
         </div>
-        <div class="status-grid">
-          <div class="stat"><div class="k">Firebase-এ ভার্সন</div><div class="v" id="stVersion">—</div></div>
-          <div class="stat"><div class="k">লাইভ প্যাকেজ</div><div class="v" id="stPackages">—</div></div>
-          <div class="stat"><div class="k">শেষ আপডেট (Firebase)</div><div class="v" id="stUpdated" style="font-size:0.95rem">—</div></div>
+      </div>
+
+      <div class="topbar-actions">
+        <span id="adminEmailChip" class="user-chip hidden"></span>
+        <button id="refreshBtn" class="btn btn-secondary" type="button">Refresh</button>
+        <button id="publishTopBtn" class="btn btn-green hidden" type="button">Publish</button>
+        <button id="logoutBtn" class="btn btn-danger hidden" type="button">Sign Out</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <div id="statusBanner" class="banner" role="status" aria-live="polite"></div>
+
+    <div id="verifyBar" class="banner info hidden" style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+      <span>Email not verified</span>
+      <div style="display: flex; gap: 8px; flex-wrap: wrap;">
+        <button id="sendVerifyBtn" class="btn btn-gold" type="button" style="min-height: 34px; padding: 6px 12px;">Verify Email</button>
+        <button id="reloadAuthBtn" class="btn btn-secondary" type="button" style="min-height: 34px; padding: 6px 12px;">Reload</button>
+      </div>
+    </div>
+
+    <section class="stats-grid" aria-label="Live Config Status">
+      <div class="stat-card">
+        <div class="stat-label">Live Version</div>
+        <div id="statVersion" class="stat-value">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Coin Packages</div>
+        <div id="statPackageCount" class="stat-value">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Last Updated</div>
+        <div id="statUpdatedAt" class="stat-value small">—</div>
+      </div>
+    </section>
+
+    <section id="loginSection" class="card auth-card">
+      <div class="card-header">
+        <h2 class="card-title">Admin Sign In</h2>
+      </div>
+      <form id="loginForm" class="form-grid" novalidate>
+        <div class="field full">
+          <label for="loginEmail">Email</label>
+          <input id="loginEmail" type="email" autocomplete="email" placeholder="admin@example.com" required />
         </div>
-        <div class="btn-row">
-          <button class="btn" id="btnRefresh" type="button">↻ Firebase থেকে আবার লোড করো</button>
+        <div class="field full">
+          <label for="loginPassword">Password</label>
+          <input id="loginPassword" type="password" autocomplete="current-password" required />
         </div>
-        <div class="msg" id="statusMsg" role="status"></div>
+        <div class="field full">
+          <button id="loginBtn" class="btn btn-gold" type="submit">Sign In</button>
+        </div>
+      </form>
+    </section>
+
+    <div id="dashboardSection" class="hidden" style="display: grid; gap: 18px;">
+      <!-- 1. Coin Packages -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Coin Packages</h2>
+          <button id="addPackageBtn" class="btn btn-gold" type="button">+ Add Package</button>
+        </div>
+        <div id="packagesList" class="repeater-list"></div>
       </section>
 
-      <!-- 2. Packages -->
-      <section class="card" aria-labelledby="h-pkg">
-        <h2 id="h-pkg">কয়েন প্যাকেজ</h2>
-        <p class="hint">
-          এখানে যা আছে, পাবলিশ করলে গেমের দোকানে ঠিক তাই দেখাবে — এই ক্রমেই।
-          Product ID অবশ্যই Google Play Console-এর প্রোডাক্টের সাথে হুবহু মিলতে হবে।
-        </p>
-        <div id="pkgList"></div>
-        <div class="btn-row">
-          <button class="btn" id="btnAddPkg" type="button">＋ নতুন প্যাকেজ যোগ করো</button>
+      <!-- 2. Store & 5. Announcement -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Store &amp; Announcement</h2>
         </div>
-        <div class="msg" id="pkgMsg" role="status"></div>
-      </section>
-
-      <!-- 3. Settings -->
-      <section class="card" aria-labelledby="h-settings">
-        <h2 id="h-settings">দোকানের সেটিংস</h2>
-        <div class="switch-row">
-          <div class="txt"><b>কয়েন শপ চালু</b><small>বন্ধ করলে গেমে দোকানটাই দেখাবে না।</small></div>
-          <button class="switch" id="swShop" type="button" role="switch" aria-checked="true" aria-label="কয়েন শপ চালু"></button>
-        </div>
-        <div class="switch-row">
-          <div class="txt"><b>মেইনটেন্যান্স মোড</b><small>চালু করলে গেমে নিচের বার্তাটা দেখিয়ে দোকান বন্ধ থাকবে।</small></div>
-          <button class="switch" id="swMaint" type="button" role="switch" aria-checked="false" aria-label="মেইনটেন্যান্স মোড"></button>
-        </div>
-        <label class="field">
-          <span>মেইনটেন্যান্স বার্তা</span>
-          <input type="text" id="inMaintMsg" maxlength="300" placeholder="যেমন: দোকান আপডেট হচ্ছে, কিছুক্ষণ পরে আবার চেষ্টা করুন" />
-        </label>
-        <div class="pkg-grid">
-          <label class="field">
-            <span>বিজ্ঞাপন দেখার পুরস্কার (কয়েন)</span>
-            <input type="number" id="inAdReward" min="0" max="1000000" step="1" />
-          </label>
-          <label class="field">
-            <span>ঘোষণা (announcement)</span>
-            <input type="text" id="inAnnouncement" maxlength="300" placeholder="খালি রাখলে কোনো ঘোষণা দেখাবে না" />
-          </label>
-        </div>
-      </section>
-
-      <!-- 3b. Developer Profile -->
-      <section class="card" aria-labelledby="h-profile">
-        <h2 id="h-profile">ডেভেলপার প্রোফাইল ও সোশ্যাল লিংক</h2>
-        <p class="hint">
-          অ্যাপের Main Menu-র নিচে থাকা <b>Developer Profile</b> পেজে যা দেখাবে, তা এখান থেকেই
-          ঠিক হয়। লেখা বদলে পাবলিশ করলেই অ্যাপে নতুন লেখা দেখাবে — নতুন APK লাগবে না।
-          Instagram / Telegram অ্যাকাউন্ট এখনো না খুলে থাকলে লিংকের ঘর খালি রাখো — অ্যাপে
-          বোতামে চাপ দিলে “Coming Soon” দেখাবে। পরে অ্যাকাউন্ট খুলে এখানে লিংক বসিয়ে
-          আবার পাবলিশ করলেই বোতাম দুটো সরাসরি ওই অ্যাকাউন্টে নিয়ে যাবে।
-        </p>
-        <label class="field">
-          <span>ডেভেলপারের নাম (developerName)</span>
-          <input type="text" id="inDevName" maxlength="120" placeholder="যেমন: Asraful Alom" />
-        </label>
-        <label class="field">
-          <span>পদবি (developerTitle)</span>
-          <input type="text" id="inDevTitle" maxlength="120" placeholder="যেমন: Co-Founder &amp; Lead Developer" />
-        </label>
-        <label class="field">
-          <span>ডেভেলপার সম্পর্কে (developerAbout)</span>
-          <textarea id="inDevAbout" rows="3" maxlength="600" placeholder="ডেভেলপার সম্পর্কে ছোট বর্ণনা লেখো"></textarea>
-        </label>
-        <hr class="divider" />
-        <p style="margin:0 0 8px"><b>টিম</b></p>
-        <div class="pkg-grid">
-          <label class="field">
-            <span>টিম মেম্বার ১ — নাম</span>
-            <input type="text" id="inTeam1Name" maxlength="120" />
-          </label>
-          <label class="field">
-            <span>টিম মেম্বার ১ — পদবি</span>
-            <input type="text" id="inTeam1Role" maxlength="120" />
-          </label>
-          <label class="field">
-            <span>টিম মেম্বার ২ — নাম</span>
-            <input type="text" id="inTeam2Name" maxlength="120" />
-          </label>
-          <label class="field">
-            <span>টিম মেম্বার ২ — পদবি</span>
-            <input type="text" id="inTeam2Role" maxlength="120" />
-          </label>
-        </div>
-        <label class="field" style="margin-top:12px">
-          <span>গেম সম্পর্কে (aboutGame)</span>
-          <textarea id="inAboutGame" rows="3" maxlength="600" placeholder="Sky Fight সম্পর্কে ছোট বর্ণনা লেখো"></textarea>
-        </label>
-        <hr class="divider" />
-        <p style="margin:0 0 8px"><b>সোশ্যাল মিডিয়া লিংক</b> <span style="color:var(--ink-soft); font-size:0.92rem">— খালি রাখলে অ্যাপে “Coming Soon” দেখাবে</span></p>
-        <label class="field">
-          <span>Instagram লিংক (instagramUrl)</span>
-          <input type="text" id="inInstagramUrl" class="mono" maxlength="400" placeholder="https://www.instagram.com/yourpage — এখনো না থাকলে খালি রাখো" />
-        </label>
-        <label class="field">
-          <span>Telegram লিংক (telegramUrl)</span>
-          <input type="text" id="inTelegramUrl" class="mono" maxlength="400" placeholder="https://t.me/yourchannel — এখনো না থাকলে খালি রাখো" />
-        </label>
-        <div class="msg" id="profileMsg" role="status"></div>
-      </section>
-
-      <!-- 4. Publish -->
-      <section class="card" aria-labelledby="h-publish">
-        <h2 id="h-publish">Firebase-এ পাবলিশ করো</h2>
-        <p class="hint">
-          উপরের সব বদল — প্যাকেজ, সেটিংস, ডেভেলপার প্রোফাইলের লেখা আর Instagram / Telegram
-          লিংক — এখনো শুধু এই পেজেই আছে। পাবলিশ করলেই সব একসাথে Firebase-এর
-          <span class="mono">config/coin_shop</span> ডকুমেন্টে চলে যাবে, আর গেম পরের বার
-          খুললেই আপডেট দেখাবে। কোনো ফিল্ড বাদ পড়ে না — পাবলিশ সবসময় পুরো কনফিগটাই পাঠায়,
-          তাই প্রোফাইলের লিংক পাবলিশে মুছে যাওয়ার ভয় নেই। পাসওয়ার্ড শুধু এই একবারের
-          সাইন-ইনের জন্য ব্যবহার হয় — কোথাও সেভ হয় না।
-        </p>
-        <label class="field">
-          <span>Firebase অ্যাডমিন পাসওয়ার্ড</span>
-          <input type="password" id="inPassword" autocomplete="current-password" placeholder="তোমার Firebase অ্যাডমিন পাসওয়ার্ড" />
-        </label>
-        <div class="btn-row">
-          <button class="btn primary" id="btnPublish" type="button">🚀 পাবলিশ করো</button>
-          <span class="hint" id="publishVer" style="margin:0"></span>
-        </div>
-        <div class="msg" id="publishMsg" role="status"></div>
-      </section>
-
-      <!-- 5. Connection -->
-      <section class="card" aria-labelledby="h-conn">
-        <h2 id="h-conn">Firebase কানেকশন — নতুন প্যানেল যেভাবে যুক্ত হয়</h2>
-        <p class="hint">
-          নতুন করে আলাদা কানেকশন বানাতে হবে না। এই প্যানেল আর তোমার অ্যাপ — দুটোই
-          <b>একই Firebase প্রজেক্ট</b> (sky-fight-67997) আর <b>একই ডকুমেন্ট</b>
-          (<span class="mono">config/coin_shop</span>) ব্যবহার করে। প্যানেল থেকে পাবলিশ করলে
-          ওই ডকুমেন্টেই লেখা হয়, আর অ্যাপ খোলার সময় ওই ডকুমেন্টটাই পড়ে — তাই দুটো
-          অটোমেটিক যুক্ত থাকে।
-        </p>
-        <ol class="steps">
-          <li><b>কানেকশনের তথ্য ফাইলের ভিতরেই বসানো আছে</b> — Project ID, Web API Key আর অ্যাডমিন ইমেইল নিচে দেখতে পাবে। ওয়েব প্যানেলের জন্য <span class="mono">google-services.json</span> লাগে না — ওটা শুধু Android অ্যাপের জন্য।</li>
-          <li><b>ফাইলটা হোস্টিংয়ে বসালেই কানেকশন তৈরি</b> — নিচের “নিজের লিংক বানাও” অংশের ধাপে ফাইলটা GitHub Pages / Netlify-তে বসাও। লিংক খুললেই প্যানেল Firebase থেকে লাইভ কনফিগ পড়ে দেখাবে।</li>
-          <li><b>পাবলিশের সময়ই শুধু লগইন লাগে</b> — পড়া সবার জন্য খোলা, কিন্তু লিখতে (পাবলিশ করতে) Firebase অ্যাডমিন ইমেইল + পাসওয়ার্ড লাগে। এটাই প্যানেলের নিরাপত্তা।</li>
-          <li><b>অন্য প্রজেক্টে নিতে চাইলে</b> — নিচের তিনটা ঘরে নতুন প্রজেক্টের Project ID, Web API Key (Firebase Console → Project settings → General → Your apps → Web app) আর অ্যাডমিন ইমেইল বসিয়ে “কানেকশন টেস্ট করো” চাপো, তারপর নতুন ফাইল ডাউনলোড করে নাও।</li>
-        </ol>
-        <p class="hint">
-          API Key হলো প্রজেক্টের পাবলিক পরিচয় — এটা গোপন পাসওয়ার্ড না,
-          গেমের অ্যাপের ভিতরেও এটা থাকে। আসল সুরক্ষা দেয় Firestore Rules আর অ্যাডমিন লগইন।
-        </p>
-        <div class="pkg-grid">
-          <label class="field">
-            <span>Project ID</span>
-            <input type="text" id="inProjectId" class="mono" />
-          </label>
-          <label class="field">
-            <span>অ্যাডমিন ইমেইল</span>
-            <input type="email" id="inAdminEmail" class="mono" />
-          </label>
-        </div>
-        <label class="field">
-          <span>Web API Key</span>
-          <input type="text" id="inApiKey" class="mono" autocomplete="off" />
-        </label>
-        <div class="btn-row">
-          <button class="btn" id="btnTest" type="button">কানেকশন টেস্ট করো</button>
-        </div>
-        <div class="msg" id="connMsg" role="status"></div>
-      </section>
-
-      <!-- 6. Own link -->
-      <section class="card" aria-labelledby="h-own">
-        <h2 id="h-own">নিজের লিংক বানাও (Muse ছাড়াই)</h2>
-        <p class="hint">
-          এই প্যানেলটা একটা মাত্র HTML ফাইল। ফাইলটা ডাউনলোড করে নিজের হোস্টিংয়ে বসালেই
-          তোমার নিজের লিংক তৈরি — যাকে খুশি সেই লিংক পাঠাতে পারবে, Muse খোলার দরকার হবে না।
-          ডাউনলোড করা ফাইলে তোমার বর্তমান প্যাকেজ আর কানেকশনের তথ্য বসানো থাকবে।
-        </p>
-        <div class="btn-row">
-          <button class="btn primary" id="btnDownload" type="button">⬇ প্যানেলের ফাইল ডাউনলোড করো</button>
-        </div>
-        <hr class="divider" />
-        <p style="margin:0 0 4px"><b>ফ্রিতে হোস্টিং করার সহজ উপায় (যেকোনো একটা):</b></p>
-        <ol class="steps">
-          <li><b>Netlify Drop (সবচেয়ে সহজ):</b> ব্রাউজারে <span class="mono">app.netlify.com/drop</span> খোলো, ফাইলটা টেনে ছেড়ে দাও — সাথে সাথে একটা লিংক পেয়ে যাবে।</li>
-          <li><b>GitHub Pages:</b> GitHub-এ একটা রিপোজিটরি বানিয়ে ফাইলটা <span class="mono">index.html</span> নামে আপলোড করো, Settings → Pages চালু করলেই লিংক পাবে। তোমার GitHub অ্যাকাউন্ট তো আছেই (Sky Fight-এর কোড ওখানেই আছে)।</li>
-          <li><b>Firebase Hosting:</b> তোমার নিজের Firebase প্রজেক্ট থেকেও হোস্ট করা যায় — একটু টেকনিক্যাল, কম্পিউটার লাগতে পারে।</li>
-        </ol>
-        <div class="warn-box">
-          🔒 <b>লিংক শেয়ার করা নিরাপদ, পাসওয়ার্ড না:</b> লিংকটা পেলে যে কেউ প্যানেলটা খুলে
-          প্যাকেজ দেখতে পারবে, কিন্তু <b>পাবলিশ করতে পারবে না</b> — পাবলিশের জন্য Firebase
-          অ্যাডমিন পাসওয়ার্ড লাগে, আর Firestore-এর রুলসও লগইন ছাড়া লিখতে দেয় না।
-          তাই লিংক যাকে খুশি দাও, কিন্তু অ্যাডমিন পাসওয়ার্ডটা শুধু একদম বিশ্বস্ত মানুষকেই দিও —
-          পাসওয়ার্ড পেলে সে সব প্যাকেজ বদলে ফেলতে পারবে।
-        </div>
-        <div class="msg" id="dlMsg" role="status"></div>
-      </section>
-
-      <!-- 7. JSON preview -->
-      <section class="card" aria-labelledby="h-json">
-        <h2 id="h-json">লাইভ কনফিগ JSON</h2>
-        <p class="hint">পাবলিশ করলে <span class="mono">config/coin_shop</span> ডকুমেন্টে ঠিক এই JSON-টাই যাবে।</p>
-        <details>
-          <summary>JSON দেখো / কপি করো</summary>
-          <pre class="json" id="jsonPreview"></pre>
-          <div class="btn-row" style="margin-top:10px">
-            <button class="btn" id="btnCopyJson" type="button">JSON কপি করো</button>
+        <div class="form-grid">
+          <div class="toggle-row">
+            <span class="toggle-title">shopEnabled</span>
+            <label class="switch">
+              <input id="shopEnabled" type="checkbox" checked />
+              <span class="slider"></span>
+            </label>
           </div>
-          <div class="msg" id="jsonMsg" role="status"></div>
-        </details>
+          <div class="toggle-row">
+            <span class="toggle-title">announcement.enabled</span>
+            <label class="switch">
+              <input id="announcementEnabled" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="field full">
+            <label for="announcementText">announcement.text</label>
+            <textarea id="announcementText" maxlength="1000"></textarea>
+          </div>
+        </div>
       </section>
-    </main>
 
-    <!-- Current config baked into this file. The download button refreshes
-         this block with the latest edits, so a downloaded copy opens with
-         the owner's current packages already in place. -->
-    <script type="application/json" id="baked-config">
-{
-  "version": 11,
-  "updatedAt": "2026-12-05T19:24:35.519Z",
-  "shopEnabled": true,
-  "maintenance": { "enabled": false, "message": "" },
-  "adRewardCoins": 20,
-  "announcement": "",
-  "developerName": "Asraful Alom",
-  "developerTitle": "Co-Founder & Lead Developer",
-  "developerAbout": "Freelance app developer from Bangladesh. Passionate about creating fun, simple and enjoyable mobile games for everyone.",
-  "teamMember1Name": "Asraful Alom",
-  "teamMember1Role": "Co-Founder & Lead Developer",
-  "teamMember2Name": "MD Rabbi",
-  "teamMember2Role": "Co-Founder & Finance Manager",
-  "aboutGame": "Sky Fight is a fast and exciting aerial combat game made for players who love action, challenges and nonstop fun.",
-  "instagramUrl": "",
-  "telegramUrl": "",
-  "packages": [
-    { "productId": "coins_50",    "coins": 100,  "bonusCoins": 0, "price": 1.01,  "currency": "USD", "badge": "NEW" },
-    { "productId": "coins_100",   "coins": 200,  "bonusCoins": 0, "price": 2.01,  "currency": "USD", "badge": "" },
-    { "productId": "coins_250",   "coins": 300,  "bonusCoins": 0, "price": 3.01,  "currency": "USD", "badge": "POPULAR" },
-    { "productId": "coins_500",   "coins": 400,  "bonusCoins": 0, "price": 4.01,  "currency": "USD", "badge": "BEST VALUE" },
-    { "productId": "coins_1000",  "coins": 500,  "bonusCoins": 0, "price": 5.01,  "currency": "USD", "badge": "" },
-    { "productId": "coins_1500",  "coins": 600,  "bonusCoins": 0, "price": 6.01,  "currency": "USD", "badge": "" },
-    { "productId": "coins_2500",  "coins": 700,  "bonusCoins": 0, "price": 7.01,  "currency": "USD", "badge": "" },
-    { "productId": "coins_5000",  "coins": 800,  "bonusCoins": 0, "price": 8.01,  "currency": "USD", "badge": "" },
-    { "productId": "coins_10000", "coins": 900,  "bonusCoins": 0, "price": 9.01,  "currency": "USD", "badge": "POPULAR" },
-    { "productId": "coins_25000", "coins": 1000, "bonusCoins": 0, "price": 10.01, "currency": "USD", "badge": "POPULAR" }
-  ],
-  "connection": {
-    "projectId": "sky-fight-67997",
-    "apiKey": "AIzaSyAALwfPTUKleciDTfmI07pMKISBtR2j3x8",
-    "adminEmail": ""
-  }
-}
-    </script>
+      <!-- 3. Maintenance -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Maintenance</h2>
+        </div>
+        <div class="form-grid">
+          <div class="toggle-row full" style="grid-column: 1 / -1;">
+            <span class="toggle-title">maintenance.enabled</span>
+            <label class="switch">
+              <input id="maintenanceEnabled" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="field full">
+            <label for="maintenanceTitle">maintenance.title</label>
+            <input id="maintenanceTitle" type="text" maxlength="120" />
+          </div>
+          <div class="field full">
+            <label for="maintenanceMessage">maintenance.message</label>
+            <textarea id="maintenanceMessage" maxlength="1000"></textarea>
+          </div>
+        </div>
+      </section>
 
-    <script>
-      "use strict";
-      /* ============ State ============ */
-      var baked = {};
+      <!-- 4. Special-day Popup -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Special-Day Popup</h2>
+        </div>
+        <div class="form-grid">
+          <div class="toggle-row" style="grid-column: 1 / -1;">
+            <span class="toggle-title">popup.enabled</span>
+            <label class="switch">
+              <input id="popupEnabled" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="field">
+            <label for="popupTitle">popup.title</label>
+            <input id="popupTitle" type="text" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="popupButtonText">popup.buttonText</label>
+            <input id="popupButtonText" type="text" maxlength="60" />
+          </div>
+          <div class="field full">
+            <label for="popupMessage">popup.message</label>
+            <textarea id="popupMessage" maxlength="1000"></textarea>
+          </div>
+          <div class="field full">
+            <label for="popupButtonUrl">popup.buttonUrl</label>
+            <input id="popupButtonUrl" type="url" maxlength="500" placeholder="https://..." />
+          </div>
+          <div class="field">
+            <label for="popupStartAt">popup.startAt</label>
+            <input id="popupStartAt" type="datetime-local" />
+          </div>
+          <div class="field">
+            <label for="popupEndAt">popup.endAt</label>
+            <input id="popupEndAt" type="datetime-local" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. App Update Notice -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">App Update Notice</h2>
+        </div>
+        <div class="form-grid">
+          <div class="toggle-row">
+            <span class="toggle-title">updateNotice.enabled</span>
+            <label class="switch">
+              <input id="updateEnabled" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-title">updateNotice.forceUpdate</span>
+            <label class="switch">
+              <input id="updateForce" type="checkbox" />
+              <span class="slider"></span>
+            </label>
+          </div>
+          <div class="field">
+            <label for="updateTitle">updateNotice.title</label>
+            <input id="updateTitle" type="text" maxlength="120" />
+          </div>
+          <div class="field">
+            <label for="updateMinVersionCode">updateNotice.minVersionCode</label>
+            <input id="updateMinVersionCode" type="number" min="0" step="1" value="1" />
+          </div>
+          <div class="field full">
+            <label for="updateMessage">updateNotice.message</label>
+            <textarea id="updateMessage" maxlength="1000"></textarea>
+          </div>
+          <div class="field full">
+            <label for="updateUrl">updateNotice.updateUrl</label>
+            <input id="updateUrl" type="url" maxlength="500" placeholder="https://play.google.com/store/apps/details?id=Com.skyfight.game" />
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. Developer Profile -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Developer Profile</h2>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="developerName">developerName</label>
+            <input id="developerName" type="text" maxlength="120" required />
+          </div>
+          <div class="field">
+            <label for="developerTitle">developerTitle</label>
+            <input id="developerTitle" type="text" maxlength="120" required />
+          </div>
+          <div class="field full">
+            <label for="developerAbout">developerAbout</label>
+            <textarea id="developerAbout" maxlength="2000"></textarea>
+          </div>
+          <div class="field full">
+            <label for="aboutGame">aboutGame</label>
+            <textarea id="aboutGame" maxlength="2000"></textarea>
+          </div>
+          <div class="field">
+            <label for="instagramUrl">instagramUrl</label>
+            <input id="instagramUrl" type="url" maxlength="500" placeholder="https://instagram.com/..." />
+          </div>
+          <div class="field">
+            <label for="telegramUrl">telegramUrl</label>
+            <input id="telegramUrl" type="url" maxlength="500" placeholder="https://t.me/..." />
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. Team Members -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Team Members</h2>
+          <button id="addMemberBtn" class="btn btn-gold" type="button">+ Add Member</button>
+        </div>
+        <div id="teamMembersList" class="repeater-list"></div>
+      </section>
+
+      <!-- 9. Privacy Policy -->
+      <section class="card">
+        <div class="card-header">
+          <h2 class="card-title">Privacy Policy</h2>
+        </div>
+        <div class="form-grid">
+          <div class="field">
+            <label for="privacyTitle">privacyPolicy.title</label>
+            <input id="privacyTitle" type="text" maxlength="120" required />
+          </div>
+          <div class="field">
+            <label for="privacyEffectiveDate">privacyPolicy.effectiveDate</label>
+            <input id="privacyEffectiveDate" type="text" maxlength="80" />
+          </div>
+          <div class="field full">
+            <label for="privacyContactEmail">privacyPolicy.contactEmail</label>
+            <input id="privacyContactEmail" type="email" maxlength="200" />
+          </div>
+          <div class="field full">
+            <label for="privacyText">privacyPolicy.text</label>
+            <textarea id="privacyText" class="tall" maxlength="10000" required></textarea>
+          </div>
+        </div>
+      </section>
+
+      <div class="footer-publish">
+        <button id="publishBottomBtn" class="btn btn-green" type="button">Publish Changes</button>
+      </div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      signOut,
+      sendEmailVerification,
+      onAuthStateChanged
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+    import {
+      getFirestore,
+      doc,
+      getDocFromServer,
+      getDoc,
+      setDoc,
+      serverTimestamp
+    } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-firestore.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyDC1IMWHtLj6eB0blX--6dB_600Yyo-5Yc",
+      authDomain: "sky-fight-67997.firebaseapp.com",
+      projectId: "sky-fight-67997",
+      storageBucket: "sky-fight-67997.firebasestorage.app",
+      messagingSenderId: "377328250803",
+      appId: "1:377328250803:android:64a3bf8498faae2e8625c6"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const auth = getAuth(app);
+    const db = getFirestore(app);
+    const configRef = doc(db, "config", "coin_shop");
+
+    const DEFAULT_PACKAGES = [
+      { productId: "skyfight_coins_50", coins: 50, bonusCoins: 0, price: 0.49, currency: "USD", badge: "" },
+      { productId: "skyfight_coins_100", coins: 100, bonusCoins: 0, price: 0.99, currency: "USD", badge: "" },
+      { productId: "skyfight_coins_250", coins: 250, bonusCoins: 0, price: 1.99, currency: "USD", badge: "" },
+      { productId: "skyfight_coins_500", coins: 500, bonusCoins: 0, price: 4.99, currency: "USD", badge: "Popular" },
+      { productId: "skyfight_coins_1000", coins: 1000, bonusCoins: 0, price: 9.99, currency: "USD", badge: "" },
+      { productId: "skyfight_coins_1500", coins: 1500, bonusCoins: 0, price: 14.99, currency: "USD", badge: "" },
+      { productId: "skyfight_coins_2500", coins: 2500, bonusCoins: 0, price: 24.99, currency: "USD", badge: "" },
+      { productId: "skyfight_coins_5000", coins: 5000, bonusCoins: 0, price: 49.99, currency: "USD", badge: "Best value" },
+      { productId: "skyfight_coins_10000", coins: 10000, bonusCoins: 0, price: 99.99, currency: "USD", badge: "" },
+      { productId: "skyfight_coins_25000", coins: 25000, bonusCoins: 0, price: 199.99, currency: "USD", badge: "" }
+    ];
+
+    const DEFAULT_TEAM_MEMBERS = [
+      {
+        name: "Asraful Alom",
+        role: "Co-Founder & Lead Developer",
+        about: "Freelance app developer from Bangladesh creating fast, enjoyable mobile arcade games."
+      },
+      {
+        name: "MD Rabbi",
+        role: "Co-Founder & Finance Manager",
+        about: "Co-Founder managing finance and operations for Sky Fight."
+      }
+    ];
+
+    const DEFAULT_PRIVACY_POLICY = {
+      title: "Privacy Policy",
+      effectiveDate: "13 December 2026",
+      contactEmail: "bdalomsdsfffvr222@gmail.com",
+      text: [
+        "Sky Fight does not require a user account. Progress, settings, score, and coin balance may be stored on the device.",
+        "The game connects to Firebase (Google) to load coin-store packages, developer-profile information, announcements, and app settings. Firebase may process technical device and network information needed to provide the service.",
+        "Coin packs are purchased through Google Play Billing. Google processes payment; Sky Fight does not receive or store card or bank details.",
+        "Sky Fight does not show third-party ads.",
+        "We do not sell personal information.",
+        "Sky Fight is intended for a general audience of all ages and does not knowingly collect personal information directly from children.",
+        "Device data can be removed by clearing app storage or uninstalling the app."
+      ].join("\n\n")
+    };
+
+    const DEFAULT_PROFILE = {
+      developerName: "Asraful Alom",
+      developerTitle: "Co-Founder & Lead Developer",
+      developerAbout: "Freelance app developer from Bangladesh. Passionate about creating fun, simple and enjoyable mobile games for everyone.",
+      aboutGame: "Sky Fight is a fast and exciting aerial combat game made for players who love action, challenges and nonstop fun.",
+      instagramUrl: "",
+      telegramUrl: ""
+    };
+
+    let currentUser = null;
+    let liveVersion = 0;
+    let packages = [];
+    let teamMembers = [];
+    let isPublishing = false;
+
+    const el = (id) => document.getElementById(id);
+
+    const statusBanner = el("statusBanner");
+    const verifyBar = el("verifyBar");
+    const sendVerifyBtn = el("sendVerifyBtn");
+    const reloadAuthBtn = el("reloadAuthBtn");
+    const loginSection = el("loginSection");
+    const dashboardSection = el("dashboardSection");
+    const adminEmailChip = el("adminEmailChip");
+    const publishTopBtn = el("publishTopBtn");
+    const publishBottomBtn = el("publishBottomBtn");
+    const logoutBtn = el("logoutBtn");
+    const refreshBtn = el("refreshBtn");
+    const packagesList = el("packagesList");
+    const teamMembersList = el("teamMembersList");
+
+    function showBanner(type, message) {
+      statusBanner.className = `banner show ${type}`;
+      statusBanner.textContent = message;
+    }
+
+    function clearBanner() {
+      statusBanner.className = "banner";
+      statusBanner.textContent = "";
+    }
+
+    function formatTimestamp(ts) {
+      if (!ts) return "Not published yet";
       try {
-        baked = JSON.parse(document.getElementById("baked-config").textContent);
-      } catch (e) { baked = {}; }
-
-      var config = {
-        version: typeof baked.version === "number" ? baked.version : 0,
-        updatedAt: baked.updatedAt || "",
-        shopEnabled: baked.shopEnabled !== false,
-        maintenance: {
-          enabled: !!(baked.maintenance && baked.maintenance.enabled),
-          message: (baked.maintenance && baked.maintenance.message) || ""
-        },
-        adRewardCoins: typeof baked.adRewardCoins === "number" ? baked.adRewardCoins : 20,
-        announcement: baked.announcement || "",
-        developerName: baked.developerName || "Asraful Alom",
-        developerTitle: baked.developerTitle || "Co-Founder & Lead Developer",
-        developerAbout: baked.developerAbout || "Freelance app developer from Bangladesh. Passionate about creating fun, simple and enjoyable mobile games for everyone.",
-        teamMember1Name: baked.teamMember1Name || "Asraful Alom",
-        teamMember1Role: baked.teamMember1Role || "Co-Founder & Lead Developer",
-        teamMember2Name: baked.teamMember2Name || "MD Rabbi",
-        teamMember2Role: baked.teamMember2Role || "Co-Founder & Finance Manager",
-        aboutGame: baked.aboutGame || "Sky Fight is a fast and exciting aerial combat game made for players who love action, challenges and nonstop fun.",
-        instagramUrl: baked.instagramUrl || "",
-        telegramUrl: baked.telegramUrl || "",
-        packages: Array.isArray(baked.packages) ? baked.packages.slice() : []
-      };
-      var connection = {
-        projectId: (baked.connection && baked.connection.projectId) || "",
-        apiKey: (baked.connection && baked.connection.apiKey) || "",
-        adminEmail: (baked.connection && baked.connection.adminEmail) || ""
-      };
-      var dirty = false;
-      var firebaseSnapshot = null; // last config actually read from Firestore
-
-      /* ============ Helpers ============ */
-      function $(id) { return document.getElementById(id); }
-      function esc(s) {
-        return String(s == null ? "" : s)
-          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+        const date = typeof ts.toDate === "function" ? ts.toDate() : new Date(ts);
+        if (Number.isNaN(date.getTime())) return "—";
+        return date.toLocaleString();
+      } catch {
+        return "—";
       }
-      function fmtNum(n) { return Number(n).toLocaleString("en-US"); }
-      function fmtTime(iso) {
-        if (!iso) return "—";
-        var d = new Date(iso);
-        if (isNaN(d.getTime())) return "—";
-        return d.toLocaleString("bn-BD", {
-          timeZone: "Asia/Dhaka",
-          day: "numeric", month: "short", year: "numeric",
-          hour: "numeric", minute: "2-digit", hour12: true
-        });
-      }
-      function showMsg(id, kind, text) {
-        var el = $(id);
-        el.className = "msg show " + kind;
-        el.textContent = text;
-      }
-      function hideMsg(id) { $(id).className = "msg"; }
+    }
 
-      var API_KEY_PATTERN = /^AIza[0-9A-Za-z_-]{35}$/;
-      var API_KEY_HINT =
-        "API Key-টা ঠিক মনে হচ্ছে না। Firebase-এর Web API Key 'AIza' দিয়ে শুরু হয়, মোট ৩৯ অক্ষরের হয়, আর মাঝে কোনো স্পেস থাকে না। Firebase Console → Project settings → General থেকে আবার কপি করে হুবহু বসান — হাতে টাইপ করলে I/l বা 0/O গুলিয়ে যেতে পারে।";
-      function normalizeApiKey(raw) { return String(raw || "").replace(/\s+/g, ""); }
-
-      function googleErrorMessage(body) {
-        if (!body || typeof body !== "object") return null;
-        var err = body.error;
-        if (!err || typeof err !== "object") return null;
-        return typeof err.message === "string" ? err.message : null;
+    function isoToLocalInput(raw) {
+      if (!raw) return "";
+      try {
+        const date = typeof raw.toDate === "function" ? raw.toDate() : new Date(raw);
+        if (Number.isNaN(date.getTime())) return "";
+        const pad = (n) => String(n).padStart(2, "0");
+        return `${date.getFullYear()}-${pad(date.getMonth() + 1)}-${pad(date.getDate())}T${pad(date.getHours())}:${pad(date.getMinutes())}`;
+      } catch {
+        return "";
       }
-      function mapFirebaseError(code, status) {
-        var lower = (code || "").toLowerCase();
-        if (lower.indexOf("api key") !== -1) {
-          return "API Key মেলেনি। Firebase Console → Project settings-এ থাকা Web API Key-টাই বসান।";
-        }
-        if (status === 403 && lower.indexOf("permission") !== -1) {
-          return "Firebase অনুমতি দিচ্ছে না (403)। API Key ঠিক আছে কিনা দেখুন, আর Firestore Rules-এ লগইন-করা অ্যাডমিনের লেখার অনুমতি Publish করা হয়েছে কিনা নিশ্চিত করুন।";
-        }
-        switch (code) {
-          case "EMAIL_NOT_FOUND":
-            return "এই ইমেইল দিয়ে Firebase-এ কোনো অ্যাডমিন অ্যাকাউন্ট পাওয়া যায়নি। Firebase Console → Authentication → Users-এ গিয়ে ঠিক এই ইমেইল দিয়ে একটা অ্যাকাউন্ট বানান।";
-          case "INVALID_PASSWORD":
-          case "INVALID_LOGIN_CREDENTIALS":
-            return "পাসওয়ার্ড মেলেনি। Firebase অ্যাডমিন অ্যাকাউন্টের ঠিক পাসওয়ার্ডটা লিখুন।";
-          case "INVALID_EMAIL":
-            return "অ্যাডমিন ইমেইলটা ঠিকমতো লেখা হয়নি।";
-          case "OPERATION_NOT_ALLOWED":
-            return "এই প্রজেক্টে Email/Password সাইন-ইন চালু করা হয়নি। Firebase Console → Authentication → Sign-in method-এ গিয়ে Email/Password চালু (Enable) করুন।";
-          case "TOO_MANY_ATTEMPTS_TRY_LATER":
-            return "অল্প সময়ে অনেকবার ভুল পাসওয়ার্ড দিয়ে চেষ্টা হয়েছে বলে Firebase সাময়িকভাবে সাইন-ইন আটকে দিয়েছে। কয়েক মিনিট অপেক্ষা করে আবার চেষ্টা করুন।";
-          case "USER_DISABLED":
-            return "এই অ্যাডমিন অ্যাকাউন্টটা Firebase-এ বন্ধ (disabled) করা আছে।";
-          case "API_KEY_INVALID":
-          case "INVALID_API_KEY":
-            return "API Key মেলেনি। Firebase Console → Project settings-এ থাকা Web API Key-টাই বসান।";
-          case "PERMISSION_DENIED":
-            return "Firebase লিখতে দিচ্ছে না (PERMISSION_DENIED)। Firestore Rules-এ লগইন-করা অ্যাডমিনের লেখার অনুমতি Publish করা হয়েছে তো? আর অ্যাডমিন অ্যাকাউন্টটা এই প্রজেক্টেরই কিনা দেখুন।";
-          case "NOT_FOUND":
-            return "প্রজেক্ট বা ডকুমেন্ট পাওয়া যায়নি। Project ID ঠিক আছে কিনা দেখুন, আর Firestore Database চালু করা আছে কিনা নিশ্চিত করুন।";
-          default:
-            return "Firebase থেকে উত্তর এসেছে না (HTTP " + status + (code ? ", " + code : "") + ")। কিছুক্ষণ পরে আবার চেষ্টা করুন।";
-        }
+    }
+
+    function localInputToIso(value) {
+      const trimmed = String(value ?? "").trim();
+      if (!trimmed) return "";
+      const date = new Date(trimmed);
+      if (Number.isNaN(date.getTime())) {
+        throw new Error("Invalid popup date/time value.");
+      }
+      return date.toISOString();
+    }
+
+    function updateOverviewStats(version, count, updatedAt) {
+      el("statVersion").textContent = version > 0 ? `v${version}` : "v0 (New)";
+      el("statPackageCount").textContent = String(count);
+      el("statUpdatedAt").textContent = formatTimestamp(updatedAt);
+    }
+
+    function escapeHtml(value) {
+      return String(value ?? "")
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderPackages() {
+      packagesList.innerHTML = "";
+      if (packages.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.color = "var(--muted)";
+        empty.style.fontSize = "13px";
+        empty.textContent = "No packages configured.";
+        packagesList.appendChild(empty);
+        return;
       }
 
-      /* ============ Firestore REST value conversion ============ */
-      function toFsValue(v) {
-        if (v === null || v === undefined) return { nullValue: null };
-        if (typeof v === "string") return { stringValue: v };
-        if (typeof v === "boolean") return { booleanValue: v };
-        if (typeof v === "number") {
-          return Number.isInteger(v) ? { integerValue: String(v) } : { doubleValue: v };
-        }
-        if (Array.isArray(v)) return { arrayValue: { values: v.map(toFsValue) } };
-        var fields = {};
-        Object.keys(v).forEach(function (k) { fields[k] = toFsValue(v[k]); });
-        return { mapValue: { fields: fields } };
-      }
-      function fromFsValue(v) {
-        if (!v || typeof v !== "object") return null;
-        if ("stringValue" in v) return v.stringValue;
-        if ("integerValue" in v) return Number(v.integerValue);
-        if ("doubleValue" in v) return Number(v.doubleValue);
-        if ("booleanValue" in v) return v.booleanValue;
-        if ("nullValue" in v) return null;
-        if ("arrayValue" in v) return (v.arrayValue.values || []).map(fromFsValue);
-        if ("mapValue" in v) {
-          var out = {};
-          var f = v.mapValue.fields || {};
-          Object.keys(f).forEach(function (k) { out[k] = fromFsValue(f[k]); });
-          return out;
-        }
-        return null;
-      }
-      function docUrl() {
-        return "https://firestore.googleapis.com/v1/projects/" +
-          encodeURIComponent(connection.projectId) +
-          "/databases/(default)/documents/config/coin_shop";
-      }
-      function fetchJson(url, init) {
-        return fetch(url, init).then(function (res) {
-          return res.text().then(function (text) {
-            var body = null;
-            if (text) { try { body = JSON.parse(text); } catch (e) { body = null; } }
-            return { status: res.status, body: body };
-          });
-        });
-      }
-      function readConnectionInputs() {
-        connection.projectId = $("inProjectId").value.trim();
-        connection.apiKey = normalizeApiKey($("inApiKey").value);
-        $("inApiKey").value = connection.apiKey;
-        connection.adminEmail = $("inAdminEmail").value.trim();
-      }
+      packages.forEach((pkg, index) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `
+          <div class="item-top">
+            <span class="item-index">Package #${index + 1}</span>
+            <div class="item-controls">
+              <button type="button" class="btn btn-secondary btn-icon" data-action="up" ${index === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
+              <button type="button" class="btn btn-secondary btn-icon" data-action="down" ${index === packages.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
+              <button type="button" class="btn btn-danger btn-icon" data-action="delete" aria-label="Delete package">✕</button>
+            </div>
+          </div>
+          <div class="pkg-fields">
+            <div class="field">
+              <label>productId</label>
+              <input type="text" data-field="productId" maxlength="128" value="${escapeHtml(pkg.productId)}" />
+            </div>
+            <div class="field">
+              <label>coins</label>
+              <input type="number" data-field="coins" min="1" step="1" value="${escapeHtml(pkg.coins)}" />
+            </div>
+            <div class="field">
+              <label>bonusCoins</label>
+              <input type="number" data-field="bonusCoins" min="0" step="1" value="${escapeHtml(pkg.bonusCoins)}" />
+            </div>
+            <div class="field">
+              <label>price</label>
+              <input type="number" data-field="price" min="0" step="0.01" value="${escapeHtml(pkg.price)}" />
+            </div>
+            <div class="field">
+              <label>currency</label>
+              <input type="text" data-field="currency" maxlength="10" value="${escapeHtml(pkg.currency)}" />
+            </div>
+            <div class="field">
+              <label>badge</label>
+              <input type="text" data-field="badge" maxlength="40" value="${escapeHtml(pkg.badge)}" />
+            </div>
+          </div>
+        `;
 
-      /* ============ Rendering ============ */
-      function buildLiveConfig() {
-        return {
-          version: config.version,
-          updatedAt: config.updatedAt,
-          shopEnabled: config.shopEnabled,
-          maintenance: { enabled: config.maintenance.enabled, message: config.maintenance.message },
-          adRewardCoins: config.adRewardCoins,
-          announcement: config.announcement,
-          developerName: config.developerName,
-          developerTitle: config.developerTitle,
-          developerAbout: config.developerAbout,
-          teamMember1Name: config.teamMember1Name,
-          teamMember1Role: config.teamMember1Role,
-          teamMember2Name: config.teamMember2Name,
-          teamMember2Role: config.teamMember2Role,
-          aboutGame: config.aboutGame,
-          instagramUrl: config.instagramUrl,
-          telegramUrl: config.telegramUrl,
-          packages: config.packages.map(function (p) {
-            return {
-              productId: p.productId,
-              coins: p.coins,
-              bonusCoins: p.bonusCoins,
-              price: p.price === "" || p.price == null ? null : Number(p.price),
-              currency: p.currency || "USD",
-              badge: p.badge || ""
-            };
-          })
-        };
-      }
-      function renderJson() {
-        $("jsonPreview").textContent = JSON.stringify(buildLiveConfig(), null, 2);
-      }
-      function renderStatus() {
-        var badge = $("syncBadge");
-        if (!firebaseSnapshot) {
-          badge.className = "badge err";
-          badge.textContent = "Firebase থেকে এখনো লোড হয়নি";
-          $("stVersion").textContent = "—";
-          $("stPackages").textContent = "—";
-          $("stUpdated").textContent = "—";
-        } else {
-          $("stVersion").textContent = "v" + firebaseSnapshot.version;
-          $("stPackages").textContent = fmtNum(firebaseSnapshot.packages.length) + "টি";
-          $("stUpdated").textContent = fmtTime(firebaseSnapshot.updatedAt);
-          if (dirty) {
-            badge.className = "badge warn";
-            badge.textContent = "⚠ অপ্রকাশিত পরিবর্তন আছে — পাবলিশ করলে Firebase-এ যাবে";
-          } else {
-            badge.className = "badge ok";
-            badge.textContent = "✓ Firebase-এর সাথে হুবহু মিল আছে";
-          }
-        }
-        $("publishVer").textContent = "পাবলিশ হলে নতুন ভার্সন হবে v" + (config.version + 1);
-      }
-      function renderSettings() {
-        $("swShop").setAttribute("aria-checked", String(!!config.shopEnabled));
-        $("swMaint").setAttribute("aria-checked", String(!!config.maintenance.enabled));
-        $("inMaintMsg").value = config.maintenance.message || "";
-        $("inAdReward").value = config.adRewardCoins;
-        $("inAnnouncement").value = config.announcement || "";
-      }
-      function renderProfile() {
-        $("inDevName").value = config.developerName || "";
-        $("inDevTitle").value = config.developerTitle || "";
-        $("inDevAbout").value = config.developerAbout || "";
-        $("inTeam1Name").value = config.teamMember1Name || "";
-        $("inTeam1Role").value = config.teamMember1Role || "";
-        $("inTeam2Name").value = config.teamMember2Name || "";
-        $("inTeam2Role").value = config.teamMember2Role || "";
-        $("inAboutGame").value = config.aboutGame || "";
-        $("inInstagramUrl").value = config.instagramUrl || "";
-        $("inTelegramUrl").value = config.telegramUrl || "";
-      }
-      function renderPackages() {
-        var list = $("pkgList");
-        list.innerHTML = "";
-        config.packages.forEach(function (p, i) {
-          var card = document.createElement("div");
-          card.className = "pkg";
-          card.innerHTML =
-            '<div class="pkg-head">' +
-              '<span class="coin-dot" aria-hidden="true"></span>' +
-              '<span class="pkg-title">' + fmtNum(p.coins) + ' কয়েন' +
-                (p.bonusCoins > 0 ? ' <small style="color:var(--green)">+ ' + fmtNum(p.bonusCoins) + ' বোনাস</small>' : '') +
-              '</span>' +
-              (p.badge ? '<span class="badge neutral">' + esc(p.badge) + '</span>' : '') +
-              '<span class="spacer"></span>' +
-              '<button class="icon-btn" type="button" data-act="up" data-i="' + i + '" aria-label="উপরে সরাও">↑</button>' +
-              '<button class="icon-btn" type="button" data-act="down" data-i="' + i + '" aria-label="নিচে সরাও">↓</button>' +
-              '<button class="icon-btn" type="button" data-act="del" data-i="' + i + '" aria-label="মুছে ফেলো" style="color:var(--red)">✕</button>' +
-            '</div>' +
-            '<div class="pkg-grid">' +
-              field("কয়েন", "coins", i, p.coins, "number") +
-              field("বোনাস কয়েন", "bonusCoins", i, p.bonusCoins, "number") +
-              field("দাম", "price", i, p.price == null ? "" : p.price, "text") +
-              field("কারেন্সি", "currency", i, p.currency || "USD", "text") +
-              field("ব্যাজ (badge)", "badge", i, p.badge || "", "text") +
-              field("Product ID (Play Console)", "productId", i, p.productId || "", "text", true) +
-            '</div>';
-          list.appendChild(card);
-        });
-        if (config.packages.length === 0) {
-          list.innerHTML = '<p class="hint">কোনো প্যাকেজ নেই। নিচের বোতাম দিয়ে নতুন প্যাকেজ যোগ করো।</p>';
-        }
-      }
-      function field(label, key, i, val, type, wide) {
-        return '<label class="field"' + (wide ? ' style="grid-column:span 2"' : '') + '>' +
-          '<span>' + label + '</span>' +
-          '<input type="' + type + '" data-key="' + key + '" data-i="' + i + '" value="' + esc(val) + '"' +
-          (key === "productId" || key === "currency" ? ' class="mono"' : '') +
-          (type === "number" ? ' min="0" step="1"' : '') + ' /></label>';
-      }
-      function renderAll() { renderPackages(); renderSettings(); renderProfile(); renderStatus(); renderJson(); }
-      function markDirty() { dirty = true; renderStatus(); renderJson(); }
-
-      /* ============ Load from Firebase ============ */
-      function loadFromFirebase() {
-        readConnectionInputs();
-        var badge = $("syncBadge");
-        badge.className = "badge neutral";
-        badge.textContent = "Firebase থেকে লোড হচ্ছে…";
-        hideMsg("statusMsg");
-        return fetchJson(docUrl() + "?key=" + encodeURIComponent(connection.apiKey))
-          .then(function (r) {
-            if (r.status === 200) {
-              var fields = (r.body && r.body.fields) || {};
-              var live = {};
-              Object.keys(fields).forEach(function (k) { live[k] = fromFsValue(fields[k]); });
-              live.packages = Array.isArray(live.packages) ? live.packages : [];
-              live.maintenance = live.maintenance || { enabled: false, message: "" };
-              firebaseSnapshot = JSON.parse(JSON.stringify(live));
-              config = {
-                version: typeof live.version === "number" ? live.version : 0,
-                updatedAt: live.updatedAt || "",
-                shopEnabled: live.shopEnabled !== false,
-                maintenance: {
-                  enabled: !!live.maintenance.enabled,
-                  message: live.maintenance.message || ""
-                },
-                adRewardCoins: typeof live.adRewardCoins === "number" ? live.adRewardCoins : 20,
-                announcement: live.announcement || "",
-                developerName: live.developerName || "Asraful Alom",
-                developerTitle: live.developerTitle || "Co-Founder & Lead Developer",
-                developerAbout: live.developerAbout || "Freelance app developer from Bangladesh. Passionate about creating fun, simple and enjoyable mobile games for everyone.",
-                teamMember1Name: live.teamMember1Name || "Asraful Alom",
-                teamMember1Role: live.teamMember1Role || "Co-Founder & Lead Developer",
-                teamMember2Name: live.teamMember2Name || "MD Rabbi",
-                teamMember2Role: live.teamMember2Role || "Co-Founder & Finance Manager",
-                aboutGame: live.aboutGame || "Sky Fight is a fast and exciting aerial combat game made for players who love action, challenges and nonstop fun.",
-                instagramUrl: live.instagramUrl || "",
-                telegramUrl: live.telegramUrl || "",
-                packages: live.packages.map(function (p) {
-                  return {
-                    productId: p.productId || "",
-                    coins: typeof p.coins === "number" ? p.coins : 0,
-                    bonusCoins: typeof p.bonusCoins === "number" ? p.bonusCoins : 0,
-                    price: p.price == null ? "" : p.price,
-                    currency: p.currency || "USD",
-                    badge: p.badge || ""
-                  };
-                })
-              };
-              dirty = false;
-              renderAll();
-              showMsg("statusMsg", "ok", "Firebase থেকে সর্বশেষ কনফিগ লোড হয়েছে — ভার্সন v" + config.version + ", " + config.packages.length + "টা প্যাকেজ।");
-            } else if (r.status === 404) {
-              firebaseSnapshot = null;
-              renderStatus();
-              showMsg("statusMsg", "err", "Firebase-এ এখনো config/coin_shop ডকুমেন্ট নেই। প্যাকেজ সাজিয়ে পাবলিশ করলেই ডকুমেন্টটা তৈরি হয়ে যাবে।");
+        row.querySelectorAll("input[data-field]").forEach((input) => {
+          input.addEventListener("input", (event) => {
+            const field = event.target.dataset.field;
+            if (field === "coins" || field === "bonusCoins" || field === "price") {
+              packages[index][field] = event.target.value === "" ? "" : Number(event.target.value);
             } else {
-              renderStatus();
-              showMsg("statusMsg", "err", mapFirebaseError(googleErrorMessage(r.body), r.status));
+              packages[index][field] = event.target.value;
             }
-          })
-          .catch(function () {
-            renderStatus();
-            showMsg("statusMsg", "err", "Firebase-এর সাথে যোগাযোগ করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো। নিচে এই ফাইলে বসানো শেষ কনফিগটা দেখানো হচ্ছে।");
           });
-      }
-
-      /* ============ Connection test ============ */
-      function testConnection() {
-        readConnectionInputs();
-        var btn = $("btnTest");
-        btn.disabled = true;
-        btn.textContent = "টেস্ট হচ্ছে…";
-        hideMsg("connMsg");
-        function done(kind, text) {
-          btn.disabled = false;
-          btn.textContent = "কানেকশন টেস্ট করো";
-          showMsg("connMsg", kind, text);
-        }
-        if (!connection.projectId) return done("err", "আগে Project ID লিখুন।");
-        if (!API_KEY_PATTERN.test(connection.apiKey)) return done("err", API_KEY_HINT);
-        if (!connection.adminEmail) return done("err", "আগে অ্যাডমিন ইমেইল লিখুন।");
-
-        fetchJson(docUrl() + "?key=" + encodeURIComponent(connection.apiKey))
-          .then(function (r) {
-            if (r.status !== 200 && r.status !== 404) {
-              done("err", "Firestore থেকে উত্তর পাওয়া যাচ্ছে না। Project ID ঠিক আছে কিনা দেখুন, আর Firestore Database চালু করা আছে কিনা নিশ্চিত করুন। (" + mapFirebaseError(googleErrorMessage(r.body), r.status) + ")");
-              return null;
-            }
-            var docExists = r.status === 200;
-            // Sign-in probe with a placeholder password: a wrong-password
-            // refusal proves key + sign-in method + account are all fine.
-            return fetchJson(
-              "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + encodeURIComponent(connection.apiKey),
-              {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({ email: connection.adminEmail, password: "panel-connection-check", returnSecureToken: false })
-              }
-            ).then(function (probe) {
-              var code = googleErrorMessage(probe.body);
-              var lower = (code || "").toLowerCase();
-              if (lower.indexOf("api key") !== -1) {
-                done("err", "Google এই API Key-টা মানছে না। Key-র একটা অক্ষরও ভুল হলে এমন হয় — Firebase Console → Project settings → General থেকে আবার কপি করে হুবহু বসান, হাতে টাইপ করবেন না।");
-              } else if (code === "OPERATION_NOT_ALLOWED") {
-                done("err", "API Key ঠিক আছে, কিন্তু এই প্রজেক্টে Email/Password সাইন-ইন চালু করা হয়নি। Firebase Console → Authentication → Sign-in method-এ গিয়ে Email/Password চালু (Enable) করুন।");
-              } else if (code === "EMAIL_NOT_FOUND") {
-                done("err", "API Key আর সাইন-ইন ঠিক আছে, কিন্তু এই ইমেইল দিয়ে কোনো অ্যাডমিন অ্যাকাউন্ট নেই। Firebase Console → Authentication → Users-এ গিয়ে ঠিক এই ইমেইল দিয়ে একটা অ্যাকাউন্ট বানান।");
-              } else if (code === "INVALID_PASSWORD" || code === "INVALID_LOGIN_CREDENTIALS" || code === "TOO_MANY_ATTEMPTS_TRY_LATER") {
-                done("ok", docExists
-                  ? "কানেকশন একদম ঠিক আছে — Project ID, API Key, সাইন-ইন আর অ্যাডমিন অ্যাকাউন্ট সব মিলেছে। এখন অ্যাডমিন পাসওয়ার্ড দিয়ে পাবলিশ করলেই কনফিগ Firebase-এ চলে যাবে।"
-                  : "কানেকশন ঠিক আছে — শুধু Firebase-এ এখনো কোনো কনফিগ ডকুমেন্ট নেই। পাবলিশ করলেই config/coin_shop ডকুমেন্টটা তৈরি হয়ে যাবে।");
-              } else {
-                done("err", "সাইন-ইন যাচাইতে অজানা উত্তর এসেছে (HTTP " + probe.status + (code ? ", " + code : "") + ")। কিছুক্ষণ পরে আবার টেস্ট করুন।");
-              }
-            });
-          })
-          .catch(function () {
-            done("err", "Firebase-এর সাথে যোগাযোগই করা যাচ্ছে না। ইন্টারনেট সংযোগ ঠিক থাকলে কিছুক্ষণ পরে আবার টেস্ট করুন।");
-          });
-      }
-
-      /* ============ Publish ============ */
-      function validatePackages() {
-        var seen = {};
-        for (var i = 0; i < config.packages.length; i++) {
-          var p = config.packages[i];
-          if (!p.productId || !String(p.productId).trim()) {
-            return (i + 1) + " নম্বর প্যাকেজের Product ID খালি। প্রতিটি প্যাকেজের Product ID লাগবে — Play Console-এর প্রোডাক্টের সাথে মিলিয়ে লিখুন।";
-          }
-          var key = String(p.productId).toLowerCase();
-          if (seen[key]) return "এই Product ID (" + p.productId + ") দুইটা প্যাকেজে ব্যবহার হয়েছে। প্রতিটি প্যাকেজের Product ID আলাদা হতে হবে।";
-          seen[key] = true;
-          if (!(Number(p.coins) >= 1)) return (i + 1) + " নম্বর প্যাকেজের কয়েন সংখ্যা ঠিকমতো লিখুন (অন্তত ১)।";
-          if (!(Number(p.bonusCoins) >= 0)) return (i + 1) + " নম্বর প্যাকেজের বোনাস কয়েন ঠিকমতো লিখুন।";
-          var price = String(p.price == null ? "" : p.price).trim();
-          if (price !== "" && !/^\d+(\.\d{1,2})?$/.test(price)) {
-            return (i + 1) + " নম্বর প্যাকেজের দাম ঠিকমতো লিখুন — যেমন 0.99 বা 150।";
-          }
-        }
-        return null;
-      }
-
-      function validateProfile() {
-        var urls = [
-          { label: "Instagram", value: config.instagramUrl },
-          { label: "Telegram", value: config.telegramUrl }
-        ];
-        for (var i = 0; i < urls.length; i++) {
-          var v = String(urls[i].value || "").trim();
-          if (v && !/^https:\/\//i.test(v)) {
-            return urls[i].label + " লিংকটা https:// দিয়ে শুরু হতে হবে — পুরো লিংকটা কপি করে বসাও, অথবা ঘরটা খালি রাখো।";
-          }
-        }
-        return null;
-      }
-
-      function publish() {
-        readConnectionInputs();
-        var err = validatePackages();
-        if (err) { showMsg("publishMsg", "err", err); showMsg("pkgMsg", "err", err); return; }
-        var pErr = validateProfile();
-        if (pErr) { showMsg("publishMsg", "err", pErr); showMsg("profileMsg", "err", pErr); return; }
-        hideMsg("profileMsg");
-        if (!connection.projectId || !connection.adminEmail) {
-          showMsg("publishMsg", "err", "আগে কানেকশন অংশে Project ID আর অ্যাডমিন ইমেইল ঠিক করে নাও।");
-          return;
-        }
-        if (!API_KEY_PATTERN.test(connection.apiKey)) {
-          showMsg("publishMsg", "err", API_KEY_HINT);
-          return;
-        }
-        var password = $("inPassword").value;
-        if (!password) {
-          showMsg("publishMsg", "err", "পাবলিশ করতে Firebase অ্যাডমিন পাসওয়ার্ডটা লিখুন।");
-          $("inPassword").focus();
-          return;
-        }
-        var btn = $("btnPublish");
-        btn.disabled = true;
-        btn.textContent = "পাবলিশ হচ্ছে…";
-        hideMsg("publishMsg");
-
-        var newConfig = buildLiveConfig();
-        newConfig.version = config.version + 1;
-        newConfig.updatedAt = new Date().toISOString();
-
-        function fail(text) {
-          btn.disabled = false;
-          btn.textContent = "🚀 পাবলিশ করো";
-          showMsg("publishMsg", "err", text);
-        }
-
-        fetchJson(
-          "https://identitytoolkit.googleapis.com/v1/accounts:signInWithPassword?key=" + encodeURIComponent(connection.apiKey),
-          {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ email: connection.adminEmail, password: password, returnSecureToken: true })
-          }
-        ).then(function (signIn) {
-          var idToken = signIn.body && signIn.body.idToken;
-          if (signIn.status !== 200 || typeof idToken !== "string") {
-            fail(mapFirebaseError(googleErrorMessage(signIn.body), signIn.status));
-            return null;
-          }
-          var fields = {};
-          Object.keys(newConfig).forEach(function (k) { fields[k] = toFsValue(newConfig[k]); });
-          return fetchJson(docUrl(), {
-            method: "PATCH",
-            headers: { "Content-Type": "application/json", "Authorization": "Bearer " + idToken },
-            body: JSON.stringify({ fields: fields })
-          }).then(function (write) {
-            if (write.status !== 200) {
-              fail(mapFirebaseError(googleErrorMessage(write.body), write.status));
-              return;
-            }
-            config.version = newConfig.version;
-            config.updatedAt = newConfig.updatedAt;
-            dirty = false;
-            $("inPassword").value = "";
-            btn.disabled = false;
-            btn.textContent = "🚀 পাবলিশ করো";
-            showMsg("publishMsg", "ok", "পাবলিশ হয়ে গেছে ✅ — ভার্সন v" + config.version + ", " + config.packages.length + "টা প্যাকেজ, ডেভেলপার প্রোফাইল আর সোশ্যাল লিংক এখন Firebase-এ লাইভ। গেম পরের বার খুললেই নতুন প্যাকেজ ও প্রোফাইল দেখাবে।");
-            loadFromFirebase();
-          });
-        }).catch(function () {
-          fail("Firebase-এর সাথে যোগাযোগ করা যায়নি। ইন্টারনেট সংযোগ দেখে আবার চেষ্টা করো।");
         });
+
+        row.querySelectorAll("button[data-action]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const action = btn.dataset.action;
+            if (action === "up" && index > 0) {
+              [packages[index - 1], packages[index]] = [packages[index], packages[index - 1]];
+              renderPackages();
+            } else if (action === "down" && index < packages.length - 1) {
+              [packages[index], packages[index + 1]] = [packages[index + 1], packages[index]];
+              renderPackages();
+            } else if (action === "delete") {
+              packages.splice(index, 1);
+              renderPackages();
+            }
+          });
+        });
+
+        packagesList.appendChild(row);
+      });
+    }
+
+    function renderTeamMembers() {
+      teamMembersList.innerHTML = "";
+      if (teamMembers.length === 0) {
+        const empty = document.createElement("div");
+        empty.style.color = "var(--muted)";
+        empty.style.fontSize = "13px";
+        empty.textContent = "No team members configured.";
+        teamMembersList.appendChild(empty);
+        return;
       }
 
-      /* ============ Download standalone file ============ */
-      function downloadStandalone() {
-        var snapshot = buildLiveConfig();
-        snapshot.connection = {
-          projectId: connection.projectId,
-          apiKey: connection.apiKey,
-          adminEmail: connection.adminEmail
+      teamMembers.forEach((member, index) => {
+        const row = document.createElement("div");
+        row.className = "item-row";
+        row.innerHTML = `
+          <div class="item-top">
+            <span class="item-index">Member #${index + 1}</span>
+            <div class="item-controls">
+              <button type="button" class="btn btn-secondary btn-icon" data-action="up" ${index === 0 ? "disabled" : ""} aria-label="Move up">↑</button>
+              <button type="button" class="btn btn-secondary btn-icon" data-action="down" ${index === teamMembers.length - 1 ? "disabled" : ""} aria-label="Move down">↓</button>
+              <button type="button" class="btn btn-danger btn-icon" data-action="delete" aria-label="Delete member">✕</button>
+            </div>
+          </div>
+          <div class="member-fields">
+            <div class="field">
+              <label>name</label>
+              <input type="text" data-field="name" maxlength="120" value="${escapeHtml(member.name)}" />
+            </div>
+            <div class="field">
+              <label>role</label>
+              <input type="text" data-field="role" maxlength="120" value="${escapeHtml(member.role)}" />
+            </div>
+            <div class="field full">
+              <label>about</label>
+              <textarea data-field="about" maxlength="1000">${escapeHtml(member.about)}</textarea>
+            </div>
+          </div>
+        `;
+
+        row.querySelectorAll("[data-field]").forEach((input) => {
+          input.addEventListener("input", (event) => {
+            teamMembers[index][event.target.dataset.field] = event.target.value;
+          });
+        });
+
+        row.querySelectorAll("button[data-action]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const action = btn.dataset.action;
+            if (action === "up" && index > 0) {
+              [teamMembers[index - 1], teamMembers[index]] = [teamMembers[index], teamMembers[index - 1]];
+              renderTeamMembers();
+            } else if (action === "down" && index < teamMembers.length - 1) {
+              [teamMembers[index], teamMembers[index + 1]] = [teamMembers[index + 1], teamMembers[index]];
+              renderTeamMembers();
+            } else if (action === "delete") {
+              teamMembers.splice(index, 1);
+              renderTeamMembers();
+            }
+          });
+        });
+
+        teamMembersList.appendChild(row);
+      });
+    }
+
+    function applyConfigToForm(data) {
+      const version = Number.isInteger(Number(data.version)) && Number(data.version) > 0
+        ? Number(data.version)
+        : 0;
+      liveVersion = version;
+
+      el("shopEnabled").checked = data.shopEnabled !== undefined
+        ? Boolean(data.shopEnabled)
+        : (data.storeEnabled !== undefined ? Boolean(data.storeEnabled) : true);
+
+      const maintenance = typeof data.maintenance === "object" && data.maintenance !== null
+        ? data.maintenance
+        : {};
+      el("maintenanceEnabled").checked = Boolean(maintenance.enabled);
+      el("maintenanceTitle").value = maintenance.title ?? "Maintenance";
+      el("maintenanceMessage").value = maintenance.message ?? "";
+
+      const popup = typeof data.popup === "object" && data.popup !== null ? data.popup : {};
+      el("popupEnabled").checked = Boolean(popup.enabled);
+      el("popupTitle").value = popup.title ?? "";
+      el("popupMessage").value = popup.message ?? "";
+      el("popupButtonText").value = popup.buttonText ?? "";
+      el("popupButtonUrl").value = popup.buttonUrl ?? "";
+      el("popupStartAt").value = isoToLocalInput(popup.startAt);
+      el("popupEndAt").value = isoToLocalInput(popup.endAt);
+
+      if (typeof data.announcement === "object" && data.announcement !== null) {
+        el("announcementEnabled").checked = Boolean(data.announcement.enabled);
+        el("announcementText").value = data.announcement.text ?? "";
+      } else {
+        const legacyAnnouncement = typeof data.announcement === "string" ? data.announcement : "";
+        el("announcementEnabled").checked = legacyAnnouncement.trim().length > 0;
+        el("announcementText").value = legacyAnnouncement;
+      }
+
+      const updateNotice = typeof data.updateNotice === "object" && data.updateNotice !== null
+        ? data.updateNotice
+        : {};
+      el("updateEnabled").checked = Boolean(updateNotice.enabled);
+      el("updateForce").checked = Boolean(updateNotice.forceUpdate);
+      el("updateTitle").value = updateNotice.title ?? "Update Available";
+      el("updateMessage").value = updateNotice.message ?? "";
+      el("updateMinVersionCode").value = updateNotice.minVersionCode !== undefined
+        ? Number(updateNotice.minVersionCode)
+        : 1;
+      el("updateUrl").value = updateNotice.updateUrl ?? "";
+
+      el("developerName").value = data.developerName || DEFAULT_PROFILE.developerName;
+      el("developerTitle").value = data.developerTitle || DEFAULT_PROFILE.developerTitle;
+      el("developerAbout").value = data.developerAbout || DEFAULT_PROFILE.developerAbout;
+      el("aboutGame").value = data.aboutGame || DEFAULT_PROFILE.aboutGame;
+      el("instagramUrl").value = data.instagramUrl ?? "";
+      el("telegramUrl").value = data.telegramUrl ?? "";
+
+      if (Array.isArray(data.teamMembers) && data.teamMembers.length > 0) {
+        teamMembers = data.teamMembers.map((m) => ({
+          name: String(m?.name ?? "").trim(),
+          role: String(m?.role ?? "").trim(),
+          about: String(m?.about ?? "").trim()
+        }));
+      } else if (data.teamMember1Name || data.teamMember2Name) {
+        const migrated = [];
+        if (data.teamMember1Name) {
+          migrated.push({
+            name: String(data.teamMember1Name).trim(),
+            role: String(data.teamMember1Role ?? "").trim(),
+            about: ""
+          });
+        }
+        if (data.teamMember2Name) {
+          migrated.push({
+            name: String(data.teamMember2Name).trim(),
+            role: String(data.teamMember2Role ?? "").trim(),
+            about: ""
+          });
+        }
+        teamMembers = migrated.length > 0 ? migrated : DEFAULT_TEAM_MEMBERS.map((m) => ({ ...m }));
+      } else {
+        teamMembers = DEFAULT_TEAM_MEMBERS.map((m) => ({ ...m }));
+      }
+
+      const pp = typeof data.privacyPolicy === "object" && data.privacyPolicy !== null
+        ? data.privacyPolicy
+        : {};
+      el("privacyTitle").value = pp.title || DEFAULT_PRIVACY_POLICY.title;
+      el("privacyEffectiveDate").value = pp.effectiveDate || DEFAULT_PRIVACY_POLICY.effectiveDate;
+      el("privacyContactEmail").value = pp.contactEmail || DEFAULT_PRIVACY_POLICY.contactEmail;
+      el("privacyText").value = pp.text || DEFAULT_PRIVACY_POLICY.text;
+
+      const rawList = Array.isArray(data.packages) ? data.packages : DEFAULT_PACKAGES;
+      packages = rawList.map((p) => ({
+        productId: String(p?.productId ?? p?.id ?? "").trim(),
+        coins: Number(p?.coins ?? 0),
+        bonusCoins: Number(p?.bonusCoins ?? 0),
+        price: Number(p?.price ?? p?.priceUsd ?? 0),
+        currency: String(p?.currency ?? "USD").trim() || "USD",
+        badge: String(p?.badge ?? "").trim()
+      }));
+
+      renderPackages();
+      renderTeamMembers();
+      updateOverviewStats(liveVersion, packages.length, data.updatedAt ?? null);
+    }
+
+    async function loadLiveConfig(showToast = false) {
+      refreshBtn.disabled = true;
+      try {
+        let snap;
+        try {
+          snap = await getDocFromServer(configRef);
+        } catch (serverErr) {
+          snap = await getDoc(configRef);
+          if (!snap.exists()) throw serverErr;
+        }
+        if (snap.exists()) {
+          applyConfigToForm(snap.data());
+          if (showToast) {
+            showBanner("info", `Loaded live config v${liveVersion}.`);
+          }
+        } else {
+          applyConfigToForm({
+            version: 0,
+            packages: DEFAULT_PACKAGES,
+            teamMembers: DEFAULT_TEAM_MEMBERS,
+            privacyPolicy: DEFAULT_PRIVACY_POLICY,
+            ...DEFAULT_PROFILE
+          });
+          if (showToast) {
+            showBanner("info", "config/coin_shop does not exist yet. Ready for initial publish.");
+          }
+        }
+      } catch (err) {
+        showBanner("error", `Failed to load config/coin_shop: ${err.code || ""} ${err.message}`);
+      } finally {
+        refreshBtn.disabled = false;
+      }
+    }
+
+    function isValidHttpUrl(value) {
+      if (!value) return true;
+      try {
+        const parsed = new URL(value);
+        return parsed.protocol === "http:" || parsed.protocol === "https:";
+      } catch {
+        return false;
+      }
+    }
+
+    function validateAndBuildPayload() {
+      if (!currentUser) {
+        throw new Error("Admin login required before publishing.");
+      }
+
+      const developerName = el("developerName").value.trim();
+      const developerTitle = el("developerTitle").value.trim();
+      if (!developerName) throw new Error("developerName is required.");
+      if (!developerTitle) throw new Error("developerTitle is required.");
+
+      const instagramUrl = el("instagramUrl").value.trim();
+      const telegramUrl = el("telegramUrl").value.trim();
+      if (!isValidHttpUrl(instagramUrl)) throw new Error("instagramUrl must start with http:// or https://");
+      if (!isValidHttpUrl(telegramUrl)) throw new Error("telegramUrl must start with http:// or https://");
+
+      const maintenanceEnabled = Boolean(el("maintenanceEnabled").checked);
+      const maintenanceTitle = el("maintenanceTitle").value.trim();
+      const maintenanceMessage = el("maintenanceMessage").value.trim();
+      if (maintenanceEnabled && !maintenanceTitle && !maintenanceMessage) {
+        throw new Error("Enter maintenance title or message when maintenance is enabled.");
+      }
+
+      const popupEnabled = Boolean(el("popupEnabled").checked);
+      const popupTitle = el("popupTitle").value.trim();
+      const popupMessage = el("popupMessage").value.trim();
+      const popupButtonText = el("popupButtonText").value.trim();
+      const popupButtonUrl = el("popupButtonUrl").value.trim();
+      const popupStartAt = localInputToIso(el("popupStartAt").value);
+      const popupEndAt = localInputToIso(el("popupEndAt").value);
+      if (!isValidHttpUrl(popupButtonUrl)) {
+        throw new Error("popup.buttonUrl must start with http:// or https://");
+      }
+      if (popupEnabled) {
+        if (!popupTitle) throw new Error("popup.title is required when popup is enabled.");
+        if (!popupStartAt || !popupEndAt) {
+          throw new Error("popup.startAt and popup.endAt are required when popup is enabled.");
+        }
+      }
+      if (popupStartAt && popupEndAt && Date.parse(popupEndAt) <= Date.parse(popupStartAt)) {
+        throw new Error("popup.endAt must be after popup.startAt.");
+      }
+
+      const announcementEnabled = Boolean(el("announcementEnabled").checked);
+      const announcementText = el("announcementText").value.trim();
+      if (announcementEnabled && !announcementText) {
+        throw new Error("announcement.text is required when announcement is enabled.");
+      }
+
+      const updateEnabled = Boolean(el("updateEnabled").checked);
+      const updateForce = Boolean(el("updateForce").checked);
+      const updateTitle = el("updateTitle").value.trim();
+      const updateMessage = el("updateMessage").value.trim();
+      const updateMinVersionCode = Number(el("updateMinVersionCode").value);
+      const updateUrl = el("updateUrl").value.trim();
+      if (!Number.isInteger(updateMinVersionCode) || updateMinVersionCode < 0) {
+        throw new Error("updateNotice.minVersionCode must be a whole number >= 0.");
+      }
+      if (!isValidHttpUrl(updateUrl)) {
+        throw new Error("updateNotice.updateUrl must start with http:// or https://");
+      }
+      if (updateEnabled && !updateTitle) {
+        throw new Error("updateNotice.title is required when update notice is enabled.");
+      }
+
+      const privacyTitle = el("privacyTitle").value.trim();
+      const privacyEffectiveDate = el("privacyEffectiveDate").value.trim();
+      const privacyContactEmail = el("privacyContactEmail").value.trim();
+      const privacyText = el("privacyText").value.trim();
+      if (!privacyTitle) throw new Error("privacyPolicy.title is required.");
+      if (!privacyText) throw new Error("privacyPolicy.text is required.");
+      if (privacyContactEmail && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(privacyContactEmail)) {
+        throw new Error("privacyPolicy.contactEmail must be a valid email address.");
+      }
+
+      if (packages.length > 50) throw new Error("Maximum 50 coin packages allowed.");
+      const seenProductIds = new Set();
+      const sanitizedPackages = packages.map((pkg, idx) => {
+        const num = idx + 1;
+        const productId = String(pkg.productId ?? "").trim();
+        if (!productId || productId.length > 128 || /\s/.test(productId)) {
+          throw new Error(`Package #${num}: productId must be non-empty without spaces.`);
+        }
+        if (seenProductIds.has(productId)) {
+          throw new Error(`Package #${num}: duplicate productId "${productId}".`);
+        }
+        seenProductIds.add(productId);
+
+        const coins = Number(pkg.coins);
+        if (!Number.isInteger(coins) || coins <= 0) {
+          throw new Error(`Package #${num}: coins must be a whole number > 0.`);
+        }
+
+        const bonusCoins = pkg.bonusCoins === "" ? 0 : Number(pkg.bonusCoins);
+        if (!Number.isInteger(bonusCoins) || bonusCoins < 0) {
+          throw new Error(`Package #${num}: bonusCoins must be a whole number >= 0.`);
+        }
+
+        const price = Number(pkg.price);
+        if (!Number.isFinite(price) || price < 0) {
+          throw new Error(`Package #${num}: price must be >= 0.`);
+        }
+
+        const currency = String(pkg.currency ?? "USD").trim().toUpperCase();
+        if (!currency || currency.length > 10) {
+          throw new Error(`Package #${num}: currency is required.`);
+        }
+
+        const badge = String(pkg.badge ?? "").trim();
+        if (badge.length > 40) {
+          throw new Error(`Package #${num}: badge max length is 40.`);
+        }
+
+        return {
+          productId,
+          coins,
+          bonusCoins,
+          price: Math.round(price * 100) / 100,
+          currency,
+          badge
         };
-        var clone = document.documentElement.cloneNode(true);
-        var bakedEl = clone.querySelector("#baked-config");
-        if (bakedEl) bakedEl.textContent = "\n" + JSON.stringify(snapshot, null, 2) + "\n";
-        // Never carry a typed password into the downloaded file.
-        var pw = clone.querySelector("#inPassword");
-        if (pw) pw.removeAttribute("value");
-        var html = "<!doctype html>\n" + clone.outerHTML;
-        var blob = new Blob([html], { type: "text/html;charset=utf-8" });
-        var a = document.createElement("a");
-        a.href = URL.createObjectURL(blob);
-        a.download = "sky-fight-admin-panel.html";
-        document.body.appendChild(a);
-        a.click();
-        setTimeout(function () {
-          URL.revokeObjectURL(a.href);
-          a.remove();
-        }, 500);
-        showMsg("dlMsg", "ok", "ফাইল ডাউনলোড হয়েছে — sky-fight-admin-panel.html। এবার উপরের যেকোনো একটা হোস্টিংয়ে বসালেই তোমার নিজের লিংক তৈরি। ফাইলটা যাকে পাঠাবে, সেও এই প্যানেল খুলতে পারবে; পাবলিশ করতে হলে অ্যাডমিন পাসওয়ার্ড লাগবে।");
+      });
+
+      if (teamMembers.length > 30) throw new Error("Maximum 30 team members allowed.");
+      const sanitizedMembers = teamMembers.map((m, idx) => {
+        const num = idx + 1;
+        const name = String(m.name ?? "").trim();
+        const role = String(m.role ?? "").trim();
+        const about = String(m.about ?? "").trim();
+        if (!name || name.length > 120) {
+          throw new Error(`Team Member #${num}: name is required (max 120 chars).`);
+        }
+        if (role.length > 120) {
+          throw new Error(`Team Member #${num}: role max length is 120.`);
+        }
+        if (about.length > 1000) {
+          throw new Error(`Team Member #${num}: about max length is 1000.`);
+        }
+        return { name, role, about };
+      });
+
+      const nextVersion = liveVersion >= 1 ? liveVersion + 1 : 1;
+
+      return {
+        version: nextVersion,
+        shopEnabled: Boolean(el("shopEnabled").checked),
+        maintenance: {
+          enabled: maintenanceEnabled,
+          title: maintenanceTitle,
+          message: maintenanceMessage
+        },
+        popup: {
+          enabled: popupEnabled,
+          title: popupTitle,
+          message: popupMessage,
+          buttonText: popupButtonText,
+          buttonUrl: popupButtonUrl,
+          startAt: popupStartAt,
+          endAt: popupEndAt
+        },
+        announcement: {
+          enabled: announcementEnabled,
+          text: announcementText
+        },
+        updateNotice: {
+          enabled: updateEnabled,
+          title: updateTitle,
+          message: updateMessage,
+          minVersionCode: updateMinVersionCode,
+          updateUrl,
+          forceUpdate: updateForce
+        },
+        packages: sanitizedPackages,
+        developerName,
+        developerTitle,
+        developerAbout: el("developerAbout").value.trim(),
+        aboutGame: el("aboutGame").value.trim(),
+        instagramUrl,
+        telegramUrl,
+        teamMembers: sanitizedMembers,
+        privacyPolicy: {
+          title: privacyTitle,
+          effectiveDate: privacyEffectiveDate,
+          contactEmail: privacyContactEmail,
+          text: privacyText
+        },
+        updatedAt: serverTimestamp()
+      };
+    }
+
+    function normalizeForVerify(obj) {
+      return {
+        version: Number(obj.version),
+        shopEnabled: Boolean(obj.shopEnabled),
+        maintenance: {
+          enabled: Boolean(obj.maintenance?.enabled),
+          title: String(obj.maintenance?.title ?? ""),
+          message: String(obj.maintenance?.message ?? "")
+        },
+        popup: {
+          enabled: Boolean(obj.popup?.enabled),
+          title: String(obj.popup?.title ?? ""),
+          message: String(obj.popup?.message ?? ""),
+          buttonText: String(obj.popup?.buttonText ?? ""),
+          buttonUrl: String(obj.popup?.buttonUrl ?? ""),
+          startAt: String(obj.popup?.startAt ?? ""),
+          endAt: String(obj.popup?.endAt ?? "")
+        },
+        announcement: {
+          enabled: Boolean(obj.announcement?.enabled),
+          text: String(obj.announcement?.text ?? "")
+        },
+        updateNotice: {
+          enabled: Boolean(obj.updateNotice?.enabled),
+          title: String(obj.updateNotice?.title ?? ""),
+          message: String(obj.updateNotice?.message ?? ""),
+          minVersionCode: Number(obj.updateNotice?.minVersionCode ?? 0),
+          updateUrl: String(obj.updateNotice?.updateUrl ?? ""),
+          forceUpdate: Boolean(obj.updateNotice?.forceUpdate)
+        },
+        packages: (obj.packages || []).map((p) => ({
+          productId: String(p.productId),
+          coins: Number(p.coins),
+          bonusCoins: Number(p.bonusCoins),
+          price: Math.round(Number(p.price) * 100) / 100,
+          currency: String(p.currency),
+          badge: String(p.badge ?? "")
+        })),
+        developerName: String(obj.developerName ?? ""),
+        developerTitle: String(obj.developerTitle ?? ""),
+        developerAbout: String(obj.developerAbout ?? ""),
+        aboutGame: String(obj.aboutGame ?? ""),
+        instagramUrl: String(obj.instagramUrl ?? ""),
+        telegramUrl: String(obj.telegramUrl ?? ""),
+        teamMembers: (obj.teamMembers || []).map((m) => ({
+          name: String(m.name),
+          role: String(m.role ?? ""),
+          about: String(m.about ?? "")
+        })),
+        privacyPolicy: {
+          title: String(obj.privacyPolicy?.title ?? ""),
+          effectiveDate: String(obj.privacyPolicy?.effectiveDate ?? ""),
+          contactEmail: String(obj.privacyPolicy?.contactEmail ?? ""),
+          text: String(obj.privacyPolicy?.text ?? "")
+        }
+      };
+    }
+
+    async function publishConfig() {
+      if (isPublishing) return;
+      clearBanner();
+
+      let payload;
+      try {
+        payload = validateAndBuildPayload();
+      } catch (validationErr) {
+        showBanner("error", validationErr.message);
+        return;
       }
 
-      /* ============ Events ============ */
-      $("pkgList").addEventListener("input", function (e) {
-        var t = e.target;
-        if (!t.dataset || !t.dataset.key) return;
-        var i = Number(t.dataset.i);
-        var key = t.dataset.key;
-        var p = config.packages[i];
-        if (!p) return;
-        if (key === "coins" || key === "bonusCoins") p[key] = t.value === "" ? 0 : Number(t.value);
-        else if (key === "price") p[key] = t.value.trim();
-        else if (key === "currency") p[key] = t.value.trim().toUpperCase();
-        else p[key] = t.value;
-        markDirty();
-        // Refresh the card title without rebuilding (keeps focus).
-        var title = t.closest(".pkg").querySelector(".pkg-title");
-        if (title) {
-          title.innerHTML = fmtNum(p.coins) + " কয়েন" +
-            (p.bonusCoins > 0 ? ' <small style="color:var(--green)">+ ' + fmtNum(p.bonusCoins) + " বোনাস</small>" : "");
-        }
-      });
-      $("pkgList").addEventListener("click", function (e) {
-        var btn = e.target.closest("button[data-act]");
-        if (!btn) return;
-        var i = Number(btn.dataset.i);
-        var act = btn.dataset.act;
-        if (act === "del") {
-          config.packages.splice(i, 1);
-        } else if (act === "up" && i > 0) {
-          var a = config.packages[i - 1];
-          config.packages[i - 1] = config.packages[i];
-          config.packages[i] = a;
-        } else if (act === "down" && i < config.packages.length - 1) {
-          var b = config.packages[i + 1];
-          config.packages[i + 1] = config.packages[i];
-          config.packages[i] = b;
-        } else {
-          return;
-        }
-        markDirty();
-        renderPackages();
-      });
-      $("btnAddPkg").addEventListener("click", function () {
-        var n = config.packages.length + 1;
-        config.packages.push({
-          productId: "coins_new_" + n,
-          coins: 100, bonusCoins: 0, price: "", currency: "USD", badge: ""
-        });
-        markDirty();
-        renderPackages();
-        var inputs = $("pkgList").querySelectorAll('.pkg:last-child input[data-key="coins"]');
-        if (inputs.length) { inputs[0].focus(); inputs[0].select(); }
-      });
-      $("swShop").addEventListener("click", function () {
-        config.shopEnabled = !config.shopEnabled;
-        markDirty(); renderSettings();
-      });
-      $("swMaint").addEventListener("click", function () {
-        config.maintenance.enabled = !config.maintenance.enabled;
-        markDirty(); renderSettings();
-      });
-      $("inMaintMsg").addEventListener("input", function (e) {
-        config.maintenance.message = e.target.value; markDirty();
-      });
-      $("inAdReward").addEventListener("input", function (e) {
-        config.adRewardCoins = e.target.value === "" ? 0 : Number(e.target.value); markDirty();
-      });
-      $("inAnnouncement").addEventListener("input", function (e) {
-        config.announcement = e.target.value; markDirty();
-      });
-      [
-        ["inDevName", "developerName"],
-        ["inDevTitle", "developerTitle"],
-        ["inDevAbout", "developerAbout"],
-        ["inTeam1Name", "teamMember1Name"],
-        ["inTeam1Role", "teamMember1Role"],
-        ["inTeam2Name", "teamMember2Name"],
-        ["inTeam2Role", "teamMember2Role"],
-        ["inAboutGame", "aboutGame"],
-        ["inInstagramUrl", "instagramUrl"],
-        ["inTelegramUrl", "telegramUrl"]
-      ].forEach(function (pair) {
-        $(pair[0]).addEventListener("input", function (e) {
-          config[pair[1]] = e.target.value; markDirty();
-        });
-      });
-      $("btnRefresh").addEventListener("click", loadFromFirebase);
-      $("btnTest").addEventListener("click", testConnection);
-      $("btnPublish").addEventListener("click", publish);
-      $("btnDownload").addEventListener("click", function () {
-        readConnectionInputs();
-        downloadStandalone();
-      });
-      $("btnCopyJson").addEventListener("click", function () {
-        var text = $("jsonPreview").textContent;
-        function ok() { showMsg("jsonMsg", "ok", "JSON কপি হয়েছে।"); }
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText(text).then(ok, function () {
-            showMsg("jsonMsg", "err", "কপি করা যায়নি — JSON-টা সিলেক্ট করে হাতে কপি করো।");
-          });
-        } else {
-          showMsg("jsonMsg", "err", "এই ব্রাউজারে অটো-কপি হয় না — JSON-টা সিলেক্ট করে হাতে কপি করো।");
-        }
-      });
-      ["inProjectId", "inApiKey", "inAdminEmail"].forEach(function (id) {
-        $(id).addEventListener("input", readConnectionInputs);
-      });
+      isPublishing = true;
+      publishTopBtn.disabled = true;
+      publishBottomBtn.disabled = true;
+      publishTopBtn.textContent = "Publishing...";
+      publishBottomBtn.textContent = "Publishing...";
 
-      /* ============ Init ============ */
-      $("inProjectId").value = connection.projectId;
-      $("inApiKey").value = connection.apiKey;
-      $("inAdminEmail").value = connection.adminEmail;
-      renderAll();
-      loadFromFirebase();
-    </script>
-  </body>
+      try {
+        await setDoc(configRef, payload);
+        const verifySnap = await getDocFromServer(configRef);
+        if (!verifySnap.exists()) {
+          throw new Error("Verification failed: config/coin_shop was not found after write.");
+        }
+        const readBack = verifySnap.data();
+        const expectedNorm = JSON.stringify(normalizeForVerify(payload));
+        const actualNorm = JSON.stringify(normalizeForVerify(readBack));
+        if (readBack.version !== payload.version || expectedNorm !== actualNorm) {
+          throw new Error(`Verification mismatch: expected v${payload.version}, got v${readBack.version}.`);
+        }
+
+        applyConfigToForm(readBack);
+        showBanner("success", `Published and verified v${readBack.version} (${readBack.packages.length} packages) in config/coin_shop.`);
+      } catch (err) {
+        const detail = err?.code === "permission-denied"
+          ? "Permission denied. Sign in with verified admin account mdalomsdsfffvr00@gmail.com."
+          : `${err.code || ""} ${err.message}`;
+        showBanner("error", `Publish failed: ${detail}`);
+      } finally {
+        isPublishing = false;
+        publishTopBtn.disabled = !currentUser;
+        publishBottomBtn.disabled = !currentUser;
+        publishTopBtn.textContent = "Publish";
+        publishBottomBtn.textContent = "Publish Changes";
+      }
+    }
+
+    el("loginForm").addEventListener("submit", async (event) => {
+      event.preventDefault();
+      clearBanner();
+      const email = el("loginEmail").value.trim();
+      const password = el("loginPassword").value;
+      if (!email || !password) {
+        showBanner("error", "Enter email and password.");
+        return;
+      }
+      el("loginBtn").disabled = true;
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        el("loginPassword").value = "";
+      } catch (err) {
+        showBanner("error", `Sign in failed: ${err.code || ""} ${err.message}`);
+      } finally {
+        el("loginBtn").disabled = false;
+      }
+    });
+
+    logoutBtn.addEventListener("click", async () => {
+      clearBanner();
+      await signOut(auth);
+    });
+
+    refreshBtn.addEventListener("click", () => {
+      clearBanner();
+      loadLiveConfig(true);
+    });
+
+    el("addPackageBtn").addEventListener("click", () => {
+      packages.push({
+        productId: `skyfight_coins_${packages.length + 1}`,
+        coins: 100,
+        bonusCoins: 0,
+        price: 0.99,
+        currency: "USD",
+        badge: ""
+      });
+      renderPackages();
+    });
+
+    el("addMemberBtn").addEventListener("click", () => {
+      teamMembers.push({
+        name: "",
+        role: "",
+        about: ""
+      });
+      renderTeamMembers();
+    });
+
+    publishTopBtn.addEventListener("click", publishConfig);
+    publishBottomBtn.addEventListener("click", publishConfig);
+
+    sendVerifyBtn.addEventListener("click", async () => {
+      if (!auth.currentUser) return;
+      clearBanner();
+      sendVerifyBtn.disabled = true;
+      try {
+        await sendEmailVerification(auth.currentUser);
+        showBanner("info", `Verification link sent to ${auth.currentUser.email}.`);
+      } catch (err) {
+        showBanner("error", `Verification failed: ${err.code || ""} ${err.message}`);
+      } finally {
+        sendVerifyBtn.disabled = false;
+      }
+    });
+
+    reloadAuthBtn.addEventListener("click", async () => {
+      if (!auth.currentUser) return;
+      clearBanner();
+      await auth.currentUser.reload();
+      await auth.currentUser.getIdToken(true);
+      if (auth.currentUser.emailVerified) {
+        verifyBar.classList.add("hidden");
+        showBanner("success", "Admin email verified.");
+      } else {
+        showBanner("info", "Email still unverified.");
+      }
+    });
+
+    onAuthStateChanged(auth, async (user) => {
+      currentUser = user;
+      if (user) {
+        loginSection.classList.add("hidden");
+        dashboardSection.classList.remove("hidden");
+        adminEmailChip.textContent = user.email || user.uid;
+        adminEmailChip.classList.remove("hidden");
+        publishTopBtn.classList.remove("hidden");
+        logoutBtn.classList.remove("hidden");
+        publishTopBtn.disabled = false;
+        publishBottomBtn.disabled = false;
+        if (!user.emailVerified) {
+          verifyBar.classList.remove("hidden");
+        } else {
+          verifyBar.classList.add("hidden");
+        }
+        await loadLiveConfig(false);
+      } else {
+        loginSection.classList.remove("hidden");
+        dashboardSection.classList.add("hidden");
+        verifyBar.classList.add("hidden");
+        adminEmailChip.classList.add("hidden");
+        publishTopBtn.classList.add("hidden");
+        logoutBtn.classList.add("hidden");
+        publishTopBtn.disabled = true;
+        publishBottomBtn.disabled = true;
+      }
+    });
+
+    loadLiveConfig(false);
+  </script>
+</body>
 </html>
